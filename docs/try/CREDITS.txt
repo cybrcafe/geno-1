@@ -1,0 +1,44 @@
+GENO-1 · Cyber Café · FM-1 browser panel
+Changed on 2026-12-20 · GPL-3.0-only · Distributed without warranty
+
+Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments (Felucca)
+Copyright (C) 2026 illuminus5 (Skiff's changes and additions)
+Copyright (C) 2026 Cyber Café (GENO-1 and the panel integration)
+
+This distribution adapts the FM-1 browser panel from Skiff.
+https://github.com/illuminus5/skiff/tree/8df2d05dd7ded400a22a272ad514db3619814a8b
+Licensing and project lineage
+https://github.com/illuminus5/skiff/blob/8df2d05dd7ded400a22a272ad514db3619814a8b/LICENSING.md
+
+The Skiff page follows X0X's browser page, web/emu/index.html of
+charlesvestal/fm1-x0x (GPL-3.0), a Felucca fork.
+https://github.com/charlesvestal/fm1-x0x
+https://github.com/hugelton/Felucca
+
+panel.js is the unchanged web/panel.js from that Skiff revision.
+index.html, try.css and player.js adapt its web/emu/index.html panel drawing,
+responsive layout, control hit areas, drag and wheel behavior. Cyber Café
+changed the styling and controls and connected the panel to GENO-1 instead
+of Skiff. Output, input routing, screen and light updates, phrase examples,
+touch handling, browser master gain and the classic alternative use the
+GENO-1 browser implementation and this integration. See GPL-3.0.txt.
+This directory includes no Skiff synth, firmware, samples or recordings.
+
+DotGothic16 by The DotGothic16 Project Authors
+Copyright 2020 The DotGothic16 Project Authors (https://github.com/fontworks-fonts/DotGothic16)
+The original printable ASCII subset from web/emu/fonts/DotGothic16-subset.woff
+is embedded byte for byte as a data URL in knobs.css. Its SIL Open Font
+License 1.1 is reproduced in OFL.txt from web/emu/fonts/OFL.txt.
+
+The synth and LCD use the GENO-1 v18-pre2 browser WebAssembly module.
+classic.html is an exact copy of the v18-pre2 index.html. See NOTICES.txt
+for GENO-1, its original art, the Spleen and Inter glyphs and complete
+platform notices. The v18-pre2 source includes the build scripts.
+https://github.com/cybrcafe/geno-1/tree/v18-pre2
+https://github.com/cybrcafe/geno-1/releases/download/v18-pre2/GENO-1-v18-pre2-source.zip
+
+The browser integration source and checks are alongside this file.
+https://github.com/cybrcafe/geno-1/tree/main/docs/try
+
+M-VAVE and FM-1 are trademarks of their respective owners.
+This independent project is unaffiliated with M-VAVE.
