@@ -9,5 +9,6 @@
   "sounds": "own: original synthesized presets and phrase patterns; no sampled recordings",
   "verify": "hub-820b11be",
   "play": "https://cybrcafe.github.io/geno-1/try/",
-  "image": "docs/guide/grow.png"
+  "image": "docs/guide/grow.png",
+  "cheat": "https://github.com/cybrcafe/geno-1/blob/main/docs/CHEAT-SHEET.md"
 }
