@@ -2,7 +2,7 @@
 
 # Write a phrase, then play it
 
-The sequencer has three parts, **A**, **B** and **C**, sharing one sound. One step is a sixteenth note. At 120 BPM, sixteen steps take two seconds. The screen captures below come from the v18-pre2 emulator at 240 × 240.
+The sequencer has three parts: **A**, **B** and **C**. All follow the main sound by default. In v19, each part can use its own factory preset or saved seed. One step is a sixteenth note. At 120 BPM, sixteen steps take two seconds. The screen captures below come from the v18-pre2 emulator at 240 × 240.
 
 [Reply](#call-and-response) · [Arrangements](#develop-an-idea) · [Grid and Notes](#notes-and-grid) · [Record a held note](#record-two-notes-and-hold-the-first) · [ARP](#held-key-arp)
 
@@ -78,11 +78,12 @@ K2 cycles Minor, Dorian, Major, Phrygian and Harmonic Minor. K3 sets **8–64** 
 | Enable or clear a step | Hold **SEQ** and release without turning a knob. Enabling recalls that cell’s last pitch, or C4 if empty. |
 | Set pitch | Turn **K4** on the chosen step |
 | Choose A, B or C | Hold **SEQ**, turn **K3**, then release |
+| Choose the selected part’s sound | Hold **SEQ**, turn **PRESETS**, then release |
 | Extend or trim a note | Hold **SEQ**, turn **K4**, then release |
 | Move playback to the cursor | Hold **SEQ** and turn **SELECT** while playing |
 | Set tempo, loop length and gate | **K1** 45–220 BPM, **K2** 1–64 steps, **K3** 10–95% |
 
-In the browser the **Part**, **Hold − / +** and **Seek** buttons perform the two-control gestures. **Hold SEQ alone changes a step** when REC is off. Use a short tap to change views.
+In the browser the **Part**, **Sound − / +**, **Hold − / +** and **Seek** buttons perform the two-control gestures. **Hold SEQ alone changes a step** when REC is off. Use a short tap to change views.
 
 ### Give each part a different sound
 
