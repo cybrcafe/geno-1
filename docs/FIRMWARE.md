@@ -21,7 +21,7 @@ Use the [v19 release](https://github.com/cybrcafe/geno-1/releases/tag/v19). The 
 **Firmware SHA-256**
 
 ```text
-eedb80cb3109b4a6b328451d7bdf7cfec00d4dd2d7177e2d41d51ba65d9cb3fe
+65be9f12a5069053aeefd3fc896ce564eba1eeda81281c1287a56658066c62e5
 ```
 
 Run the command for your system in the folder containing the download. Compare all 64 hexadecimal digits.
