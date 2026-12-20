@@ -9,6 +9,7 @@
   "sounds": "own: original synthesized presets and phrase patterns; no sampled recordings",
   "verify": "hub-820b11be",
   "play": "https://cybrcafe.github.io/geno-1/try/",
+  "video": "https://raw.githubusercontent.com/cybrcafe/geno-1/03d4d58375f1fc2f7c6c9f5a12fd921903f0fdd6/GENO-1-Phosphor-Garden-II-Symbiote-preview.mp4",
   "image": "docs/guide/grow.png",
   "cheat": "https://github.com/cybrcafe/geno-1/blob/main/docs/CHEAT-SHEET.md"
 }
