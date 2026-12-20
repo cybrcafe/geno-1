@@ -56,6 +56,8 @@ The preset list has **ALL**, **USER** and seven factory families. The [catalogue
 
 </details>
 
+In the Symbiote build, the bright filaments reach the glass at maximum Grow. Turning Mutate makes them curl and branch. The green ports remain selectable throughout.
+
 A **seed** stores the starting sound. Its twelve **branches** are related variations. **Mutate** controls how far those variations can stray. **Grow** chooses how much of the selected variation you hear.
 
 1. Load **F01 Glass Wake** and tap **SEL** to open Grow. With the transport stopped, use a short **PLAY** tap if necessary to select **KEYS**. All keys now play the selected branch.

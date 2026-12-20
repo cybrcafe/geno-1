@@ -13,6 +13,7 @@ run_test() {
     "${cc[@]}" "${san[@]}" "web/$name.c" "$@" -o "out/$name"
     "out/$name"
 }
+run_test test_symbiote -DDRIFT_BANK -ffunction-sections -fdata-sections -Wl,--gc-sections
 run_test test_wake17 -DDRIFT_BANK -ffunction-sections -fdata-sections -Wl,--gc-sections "$m/screen.c"
 run_test test_host12 -DDRIFT_BANK "$m"/{mapping,screen}.c "${core[@]}"
 run_test test_arp12 "$m/rhythm.c"

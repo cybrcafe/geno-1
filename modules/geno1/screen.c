@@ -160,55 +160,9 @@ static void play(const Seed *s,int focus,unsigned voices,int frame,const char *m
  }
  controls(s,-1);
 }
-// Adjacent Cycles poses are mixed one LCD scanline at a time. The index 0
-// always reveals the vessel under that pixel. No full-frame scratch buffer.
-static const uint8_t *pose_row(const uint8_t *src,int y,uint8_t *row){
- while(*src==y){
-  unsigned x=src[1],n=src[2];src+=3;
-  for(unsigned i=0;i<n;i+=2){
-   unsigned b=*src++;row[x+i]=b&15;
-   if(i+1<n)row[x+i+1]=b>>4;
-  }
- }
- return src;
-}
-static void dissolve(unsigned a,unsigned b,unsigned weight){
- if(!weight||a==b){halfblit(life[a],life_pal[a]);return;}
- if(weight>=32){halfblit(life[b],life_pal[b]);return;}
- const uint8_t *p=life[a],*q=life[b];
- const uint16_t *u=life_pal[a],*v=life_pal[b];
- static uint8_t row1[240],row2[240];
- while(*p!=255||*q!=255){
-  int y=*q<*p?*q:*p;
-  p=pose_row(p,y,row1);q=pose_row(q,y,row2);
-  uint16_t *d=screen+y*240;
-  for(int x=60;x<180;x++){
-   int lo=row1[x],hi=row2[x];if(!(lo|hi))continue;
-   uint16_t c=lo?u[lo]:d[x],t=hi?v[hi]:d[x];
-   d[x]=flip(mix(flip(t),flip(c),weight));
-   row1[x]=row2[x]=0;
-  }
- }
-}
-static void symbiote(unsigned amount,unsigned frame){
- unsigned ms=(frame&65535u)-1u,start=frame>>16;
- unsigned q=(amount*512u+50)/100;
- if(!amount&&start&&start<=100&&ms<630){
-  if(ms<360){
-   // Ease the captured branch back to its core independent of the audio.
-   float f=ms*(1.f/360);q=(unsigned)(start*5.12f*(1.f-f*f*(3-2*f))+.5f);
-  }else{
-   static const uint8_t close[]={0,17,18,19,20,0};
-   unsigned t=(ms-360)*32/54,i=t>>5;
-   dissolve(close[i],close[i+1],t&31);return;
-  }
- }
- if(q>=512)halfblit(life[16],life_pal[16]);
- else dissolve(q>>5,(q>>5)+1,q&31);
-}
-
+#include "symbiote.h"
 static void grow(const Seed *s,unsigned voices,const char *msg,unsigned frame){
- layer(spr_vessel);layer(spr_rim);symbiote(s->grow,frame);halfblit(spr_ports,pal_ports);layer(spr_rail);
+ layer(spr_vessel);layer(spr_rim);symbiote(s->grow,s->mutate,frame);halfblit(spr_ports,pal_ports);layer(spr_rail);
  if(msg)mono(120,37,msg,1,LIME);else patch(s);
  mode(s);mono(24,116,"SELECT",1,FOG);mono(24,128,"GLIDE",1,LIME);mono(216,128,"ALG",1,FOG);
  mono(26,154,"SEL",1,DIM);mono(26,165,"PLANT",1,IVORY);

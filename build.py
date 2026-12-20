@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 PIN = '999d5fa1482644dd336a53b0327edabd1b63f027'
 ORIGIN = 'https://github.com/joakimeriksson/fm1-dock.git'
 cli = argparse.ArgumentParser(description=__doc__)
-cli.add_argument('--release','--prerelease',dest='prerelease',action='store_true',help='Reproduce the v19 release with its five-digit test identity. Never use this ID to identify an instrument automatically.')
+cli.add_argument('--release','--prerelease',dest='prerelease',action='store_true',help='Reproduce the private v19 Symbiote candidate with its five-digit test identity. Never use this ID to identify an instrument automatically.')
 package = cli.parse_args().prerelease
 out = ROOT / 'out' 
 out.mkdir(exist_ok=True)
@@ -50,10 +50,10 @@ with tempfile.TemporaryDirectory(prefix='geno1-') as work:
     if package:
         f = d / 'build/fm1-dock-0.9-parts-test.fwsc'
         digest = hashlib.sha256(f.read_bytes()).hexdigest()
-        if digest != '65be9f12a5069053aeefd3fc896ce564eba1eeda81281c1287a56658066c62e5':
+        if digest != '8fe1484972f6ff585fbcf5bb260f9836ae51d2f47ebd0f2be98cccb94ff6fadd':
             raise SystemExit('Different output (do not redistribute as the release): ' + digest)
         print('Verified', digest)
-        shutil.copyfile(f, out / 'GENO-1-v19.fwsc')
+        shutil.copyfile(f, out / 'GENO-1-v19-Symbiote-private.fwsc')
         shutil.copyfile(ROOT / 'NOTICES.txt',out / 'NOTICES.txt')
     for name in ['fm1-dock_xip.bin', 'modules/geno1/module.syms', 'fm1-dock.syms']:
         src = d / 'build' / name
