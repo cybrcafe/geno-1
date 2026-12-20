@@ -6,7 +6,7 @@
 
 A six-voice genetic synthesizer for the **M‑VAVE FM‑1**. Start with a glass bell, hold a chord and turn **Grow**. Each of the twelve branches takes the sound somewhere different. Plant a change you like and it becomes the starting point for the next twelve.
 
-**[Try in your browser](https://cybrcafe.github.io/geno-1/try/)** · **[Play offline](https://github.com/cybrcafe/geno-1/blob/v18-pre2/index.html)** · **[Learn the controls](docs/PLAYING.md)** · **[Write a phrase](docs/PHRASES.md)** · **[FM‑1 installation and recovery](docs/FIRMWARE.md)**
+**[Try in your browser](https://cybrcafe.github.io/geno-1/try/)** · **[Play offline](https://github.com/cybrcafe/geno-1/blob/v18-pre2/index.html)** · **[Cheat sheet](docs/CHEAT-SHEET.md)** · **[Learn the controls](docs/PLAYING.md)** · **[Write a phrase](docs/PHRASES.md)** · **[FM‑1 installation and recovery](docs/FIRMWARE.md)**
 
 <p align="center">
   <a href="docs/PLAYING.md"><img src="docs/guide/home.png" width="240" alt="HOME with Glass Wake, Grow at zero and six voices"></a>
