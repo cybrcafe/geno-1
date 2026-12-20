@@ -1,4 +1,6 @@
-# Reproduce GENO-1 v18-pre2
+# Reproduce the v18 release
+
+The released v18-pre2 build remains at its original tag. This revision retains the module version, product ID and save formats. Identify v18 by SHA-256 `eedb80cb3109b4a6b328451d7bdf7cfec00d4dd2d7177e2d41d51ba65d9cb3fe`.
 
 Build on Linux x86-64 from the repository root. Use Git, Bash, Python 3.12, NumPy 2.3.5, Pillow 13.0.0, GCC 14.2 and Clang/wasm-ld 19.1.7. The browser build is independent of the device SDK.
 
@@ -6,6 +8,8 @@ Build on Linux x86-64 from the repository root. Use Git, Bash, Python 3.12, NumP
 
 ```sh
 bash web/preview.sh
+python3 docs/try/extract.py
+python3 docs/try/check.py
 bash check.sh
 python3 web/check.py
 ```
@@ -21,18 +25,18 @@ Use an unmodified [fm1-dock checkout](https://github.com/joakimeriksson/fm1-dock
 ```sh
 export JIELI_TOOLCHAIN=/absolute/path/jieli-linux-toolchains-20260730.1
 export AC79_SDK=/absolute/path/fw-AC79_AIoT_SDK
-python3 build.py --prerelease
-sha256sum out/GENO-1-v18-pre2.fwsc
+python3 build.py --release
+sha256sum out/GENO-1-v18.fwsc
 ```
 
-The script obtains a temporary Git checkout for the pinned host revision used by the build stamp. Set DOCK_REPO to a local Git clone of fm1-dock for offline use. It applies the [two-line product setting](docs/identity.patch) and compares all included platform files with the resulting tree, adds GENO-1 to the checkout, builds GENO-1 first with BLE, and checks the output against [the exact prerelease](RELEASE.md). The [identity report](docs/identity.md) documents the FM-1_94801 candidate. The command never accesses an instrument. Plain `python3 build.py` produces an emulator image for the same product and skips packaging.
+The script obtains a temporary Git checkout for the pinned host revision used by the build stamp. Set DOCK_REPO to a local Git clone of fm1-dock for offline use. It applies the [two-line product setting](docs/identity.patch) and compares all included platform files with the resulting tree, adds GENO-1 to the checkout, builds GENO-1 first with BLE, and checks the output against the v18 digest above. The [identity report](docs/identity.md) documents the FM-1_94801 candidate. The command never accesses an instrument. Plain `python3 build.py` produces an emulator image for the same product and skips packaging.
 
 ## Emulator entry point
 
-Use [fm1-emu](https://github.com/joakimeriksson/fm1-emu) 0.6.0. After building the prerelease, set FM1_LIVE to the absolute path of fm1-live. From the repository root use an isolated directory and a fresh simulated flash.
+Use [fm1-emu](https://github.com/joakimeriksson/fm1-emu) 0.6.0. After building the release, set FM1_LIVE to the absolute path of fm1-live. From the repository root use an isolated directory and a fresh simulated flash.
 
 ```sh
-fw="$PWD/out/GENO-1-v18-pre2.fwsc"
+fw="$PWD/out/GENO-1-v18.fwsc"
 mkdir -p out
 run=$(mktemp -d "$PWD/out/run.XXXXXX")
 (

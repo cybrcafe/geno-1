@@ -1,36 +1,36 @@
 [GENO-1](../README.md) / FM‑1 firmware · [Playing](PLAYING.md) · [Phrases and ARP](PHRASES.md)
 
-# Before installing v18-pre2
+# Before installing v18
 
 > [!WARNING]
-> This is an experimental, standalone firmware for the **M‑VAVE FM‑1 only**. Writing firmware can erase sounds or leave a device in update mode. A stock V15 install and return to stock V15 were verified on a B36014 FM-1. A real interrupted-write recovery was not tested. If you depend on the instrument or cannot verify recovery, [try the offline instrument](https://github.com/cybrcafe/geno-1/blob/v18-pre2/index.html) and keep your current firmware.
+> This is an experimental, standalone firmware for the **M‑VAVE FM‑1 only**. Writing firmware can erase sounds or leave a device in update mode. Physical testing of v18 is pending. The B36014 stock install and return used v18-pre2. A real interrupted-write recovery was not tested. If you depend on the instrument or cannot verify recovery, [try the offline instrument](https://github.com/cybrcafe/geno-1/blob/v18/index.html) and keep your current firmware.
 
 The full package boots into GENO-1. You do not need to install fm1-dock first. It includes a Dock-derived host and loader. The instrument’s hardware bootloader is outside this project.
 
 ## Get the matching files
 
-Use the [v18-pre2 release](https://github.com/cybrcafe/geno-1/releases/tag/v18-pre2). The old v18-pre1 reports `FM-1_949`. This build reports `FM-1_94801`. An identity reply alone cannot verify a build or select a safe restore package.
+Use the [v18 release](https://github.com/cybrcafe/geno-1/releases/tag/v18). The old v18-pre1 reports `FM-1_949`. This build reports `FM-1_94801`. An identity reply alone cannot verify a build or select a safe restore package.
 
 | Download | Use |
 | --- | --- |
-| [GENO-1-v18-pre2.fwsc](https://github.com/cybrcafe/geno-1/releases/download/v18-pre2/GENO-1-v18-pre2.fwsc) | Full FM‑1 package, 611,118 bytes |
-| [GENO-1-v18-pre2-source.zip](https://github.com/cybrcafe/geno-1/releases/download/v18-pre2/GENO-1-v18-pre2-source.zip) | Corresponding release source, offline browser instrument and build instructions |
-| [GENO-1-v18-pre2.sha256](https://github.com/cybrcafe/geno-1/releases/download/v18-pre2/GENO-1-v18-pre2.sha256) | Compare the entry for the exact file you downloaded |
-| [NOTICES.txt](https://github.com/cybrcafe/geno-1/releases/download/v18-pre2/NOTICES.txt) | Credits and license terms |
+| [GENO-1-v18.fwsc](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18.fwsc) | Full FM‑1 package, 611,118 bytes |
+| [GENO-1-v18-source.zip](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18-source.zip) | Corresponding release source, offline browser instrument and build instructions |
+| [GENO-1-v18.sha256](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18.sha256) | Compare the entry for the exact file you downloaded |
+| [NOTICES.txt](https://github.com/cybrcafe/geno-1/releases/download/v18/NOTICES.txt) | Credits and license terms |
 
 **Firmware SHA-256**
 
 ```text
-8a7c3a8b5eec13e14d21ab8fa14f3d366920e4f5f15f1ee75b60e13c3fde86fd
+eedb80cb3109b4a6b328451d7bdf7cfec00d4dd2d7177e2d41d51ba65d9cb3fe
 ```
 
 Run the command for your system in the folder containing the download. Compare all 64 hexadecimal digits.
 
 | System | Command |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash .\GENO-1-v18-pre2.fwsc -Algorithm SHA256` |
-| macOS | `shasum -a 256 GENO-1-v18-pre2.fwsc` |
-| Linux | `sha256sum GENO-1-v18-pre2.fwsc` |
+| Windows PowerShell | `Get-FileHash .\GENO-1-v18.fwsc -Algorithm SHA256` |
+| macOS | `shasum -a 256 GENO-1-v18.fwsc` |
+| Linux | `sha256sum GENO-1-v18.fwsc` |
 
 ## Decide whether to proceed
 
@@ -41,7 +41,7 @@ Run the command for your system in the folder containing the download. Compare a
 
 ## Manual installation route
 
-The project tested the [upstream command-line installer](https://github.com/joakimeriksson/fm1-dock/blob/999d5fa1482644dd336a53b0327edabd1b63f027/tools/fm1_install.py) against a virtual device. The installation steps below are for experienced owners who have independently confirmed their hardware and recovery path.
+For v18-pre2 the project tested the [upstream command-line installer](https://github.com/joakimeriksson/fm1-dock/blob/999d5fa1482644dd336a53b0327edabd1b63f027/tools/fm1_install.py) against a virtual device. The installation steps below are for experienced owners who have independently confirmed their hardware and recovery path.
 
 1. Get the [full upstream checkout at 999d5fa](https://github.com/joakimeriksson/fm1-dock/tree/999d5fa1482644dd336a53b0327edabd1b63f027). GENO-1’s `dock/` folder contains the build subset. Run the following from the root of the upstream checkout with Python 3 and a suitable Python environment.
 
@@ -53,7 +53,7 @@ The project tested the [upstream command-line installer](https://github.com/joak
 2. Check the detected instrument and state. If an earlier update is still active, follow its own recovery instructions first. For a normal install, place the verified file in that checkout’s root. The next command starts the installer and asks for confirmation before a normal write.
 
    ```sh
-   python3 tools/fm1_install.py GENO-1-v18-pre2.fwsc
+   python3 tools/fm1_install.py GENO-1-v18.fwsc
    ```
 
 3. Review the model and file. Cancel on any discrepancy. Respect refusals, including a wrong model, incompatible loader or add-on overlap. Keep the instrument connected through transfer, reboot and the installer’s final check.
@@ -90,6 +90,10 @@ M‑VAVE documents an original V15 return option in its [FM1 Workbench](https://
 3. Confirm the stock interface, version and normal operation before restoring compatible backup data. The stock V15 application typically reports `FM-1_015`. Verify the actual version on the instrument too.
 
 ## Test coverage
+
+The updated v18 controls passed eight emulator scenarios. See [the v18 notes](../RELEASE.md). Physical testing is pending.
+
+### Earlier v18-pre2 testing
 
 The [identity report](identity.md) links the full evidence. These checks were separate software tests.
 

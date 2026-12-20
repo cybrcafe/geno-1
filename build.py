@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 PIN = '999d5fa1482644dd336a53b0327edabd1b63f027'
 ORIGIN = 'https://github.com/joakimeriksson/fm1-dock.git'
 cli = argparse.ArgumentParser(description=__doc__)
-cli.add_argument('--prerelease',action='store_true',help='Reproduce the exact v18 prerelease with its five-digit test identity. Never use this ID to identify an instrument automatically.')
+cli.add_argument('--release','--prerelease',dest='prerelease',action='store_true',help='Reproduce the v18 release with its five-digit test identity. Never use this ID to identify an instrument automatically.')
 package = cli.parse_args().prerelease
 out = ROOT / 'out' 
 out.mkdir(exist_ok=True)
@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory(prefix='geno1-') as work:
     # The CLI, update loader, board and deployment checks keep their original constraints.
     patch = ROOT / 'docs' / 'identity.patch'
     if hashlib.sha256(patch.read_bytes()).hexdigest() != '2bec859db6a66a2c2e177cf63e528e7818aa526a88228c8a702d23603b6bfd31':
-        raise SystemExit('Product settings differ from the prerelease')
+        raise SystemExit('Product settings differ from the release')
     subprocess.run(['git','apply','--check',patch],cwd=d,check=True)
     subprocess.run(['git','apply',patch],cwd=d,check=True)
     for path in sorted((ROOT / 'dock').rglob('*')):
@@ -50,10 +50,10 @@ with tempfile.TemporaryDirectory(prefix='geno1-') as work:
     if package:
         f = d / 'build/fm1-dock-0.9-prep.fwsc'
         digest = hashlib.sha256(f.read_bytes()).hexdigest()
-        if digest != '8a7c3a8b5eec13e14d21ab8fa14f3d366920e4f5f15f1ee75b60e13c3fde86fd':
-            raise SystemExit('Different output (do not redistribute as the prerelease): ' + digest)
+        if digest != 'eedb80cb3109b4a6b328451d7bdf7cfec00d4dd2d7177e2d41d51ba65d9cb3fe':
+            raise SystemExit('Different output (do not redistribute as the release): ' + digest)
         print('Verified', digest)
-        shutil.copyfile(f, out / 'GENO-1-v18-pre2.fwsc')
+        shutil.copyfile(f, out / 'GENO-1-v18.fwsc')
         shutil.copyfile(ROOT / 'NOTICES.txt',out / 'NOTICES.txt')
     for name in ['fm1-dock_xip.bin', 'modules/geno1/module.syms', 'fm1-dock.syms']:
         src = d / 'build' / name

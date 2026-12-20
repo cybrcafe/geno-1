@@ -41,7 +41,7 @@ with sync_playwright() as p:
  print("PASS held chord, rate group, Odd, rate, gate and order, preset, Notes/Grid, browser Back, save guard, releases")
  tap(13);assert chk(14);click("n6p");assert chk(3)==26
  pg.keyboard.press('g');assert chk(17)==1;tap(13)
- for btn,v in [(2,3),(4,5),(5,6),(6,1),(8,0),(3,2)]:
+ for btn,v in [(2,3),(4,5),(5,6),(3,1),(8,0),(6,2)]:
   tap(btn);assert chk(2)==v
  click("n1p");click("n5p");tap(3);assert chk(20)
  tap(7);click("n6p");assert chk(15)==27

@@ -6,6 +6,8 @@ The sequencer has three parts, **A**, **B** and **C**, sharing one sound. One st
 
 [Reply](#call-and-response) · [Arrangements](#develop-an-idea) · [Grid and Notes](#notes-and-grid) · [Record a held note](#record-two-notes-and-hold-the-first) · [ARP](#held-key-arp)
 
+**Context shortcuts.** In v18, tap SEL from the main SEQ or ARP page for Grow, or EDIT for Genes. Hold SEL for Generate or Shape. Inside Generate, EDIT still cycles arrangements or applies a phrase, and SEL still undoes Apply. In Shape, SEL goes back.
+
 **Start stopped.** Turn off step recording and disarm ARP. Keep a note of any sequence you want to reconstruct later. Sequences are temporary and SAVE stores only the sound.
 
 ## Call and response

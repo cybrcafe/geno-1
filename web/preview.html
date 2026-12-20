@@ -63,10 +63,10 @@ function listen(){
 const event=(kind,id,v=0)=>synth.ev(now(),kind,id,v);
 const names=['OCT−','OCT+','FX','SEL','ENV','LFO','EDIT','GLO','HOME','SAVE','ARP','SEQ','PLAY','REC'];
 const help=[
-'PRESETS changes sound. K1–K4 adjust Grow, Mutate, Space and Voices. PLAY swaps Keys and Bulb. Hold PLAY to reseed.',
-'ALGORITHM picks a branch. SELECT adjusts glide. Tap EDIT to plant at the current Grow value. Hold EDIT to undo.',
-'ALGORITHM moves through 12 gene groups. K1–K4 adjust four genes. SELECT focuses one. Tap SEL to lock or unlock it.',
-'ALGORITHM moves between FX groups. K1–K4 adjust the four values. SEL opens the full gene editor.',
+'PRESETS changes sound. K1–K4 adjust Grow, Mutate, Space and Voices. SEL opens Grow. EDIT opens Genes. PLAY swaps Keys and Bulb. Hold PLAY to reseed.',
+'ALGORITHM picks a branch. SELECT adjusts glide. Tap SEL to plant at the current Grow value. Hold SEL to undo.',
+'ALGORITHM moves through 12 gene groups. K1–K4 adjust four genes. SELECT focuses one. Tap SEL to lock or unlock it. EDIT returns to Grow.',
+'ALGORITHM moves between FX groups. K1–K4 adjust the four values. EDIT opens the full gene editor.',
 'ALGORITHM scrolls All, User and seven families. SELECT browses. Hold PLAY to hear a patch. SEL loads it. GLO returns without loading.',
 'ENV or ALGORITHM changes envelope group. K1–K4 set the four values. SELECT moves focus.',
 'LFO or ALGORITHM changes modulation group. K1–K4 set the four values. SELECT moves focus.',

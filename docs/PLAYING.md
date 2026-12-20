@@ -2,7 +2,9 @@
 
 # From a factory sound to your own seed
 
-These steps work on the FM‑1 panel and in the [offline browser instrument](https://github.com/cybrcafe/geno-1/blob/v18-pre2/index.html). Every LCD image in this guide is a native 240 × 240 capture of v18-pre2 running in fm1-live. The examples start with fresh settings. A saved instrument may open on a different sound.
+**v18 controls.** From HOME, **SEL** opens Grow and **EDIT** opens Genes. In Genes, **SEL** toggles the focused lock and **EDIT** returns to Grow. Published v18-pre2 uses the previous layout (EDIT for Grow and Plant, SEL for Genes).
+
+These steps work on the FM‑1 panel and in the [offline browser instrument](../index.html). Every LCD image in this guide is a native 240 × 240 capture from fm1-live. The examples start with fresh settings. A saved instrument may open on a different sound.
 
 [Find a sound](#find-a-sound) · [Grow and plant](#grow-and-plant) · [Gene locks](#keep-one-detail-fixed) · [Save](#save-and-recall) · [Shortcuts](#browser-shortcuts)
 
@@ -56,21 +58,21 @@ The preset list has **ALL**, **USER** and seven factory families. The [catalogue
 
 A **seed** stores the starting sound. Its twelve **branches** are related variations. **Mutate** controls how far those variations can stray. **Grow** chooses how much of the selected variation you hear.
 
-1. Load **F01 Glass Wake** and tap **EDIT** to open Grow. With the transport stopped, use a short **PLAY** tap if necessary to select **KEYS**. All keys now play the selected branch.
+1. Load **F01 Glass Wake** and tap **SEL** to open Grow. With the transport stopped, use a short **PLAY** tap if necessary to select **KEYS**. All keys now play the selected branch.
 2. Turn **ALGORITHM** to **BR 06**. Hold a chord and raise **K1** slowly to **54%**. Switch branches while keeping the same chord. Return to 06 to match the picture.
-3. Release the chord. **Tap EDIT again** to plant the sound at the current amount. Grow returns to **0%** and the branch indicator to **01**. The sound you just chose is now the seed. Turning K1 again explores its children.
-4. To compare, hold **EDIT** here for at least 650 ms and release. This restores the previous state, including the old Grow value. Tap EDIT to plant it again. Plant at zero leaves the seed alone.
+3. Release the chord. **Tap SEL again** to plant the sound at the current amount. Grow returns to **0%** and the branch indicator to **01**. The sound you just chose is now the seed. Turning K1 again explores its children.
+4. To compare, hold **SEL** here for at least 650 ms and release. This restores the previous state, including the old Grow value. Tap SEL to plant it again. Plant at zero leaves the seed alone.
 
 Plant changes the working sound. **SAVE** is a separate step. You get one undo for Plant or Reseed, so use it before saving, loading or switching sounds.
 
-| HOME and EDIT | What you hear |
+| HOME and Grow | What you hear |
 | --- | --- |
 | K1 · Grow | 0–100% from seed to the selected variation |
 | K2 · Mutate | 2–45% variation range. Try lower values for close relatives. |
 | K3 · Space | Effect amount from 0–100% |
 | K4 · Voices | One to six voices. Try one with glide for a sliding lead. |
-| SELECT | Inspect groups on HOME or set glide on EDIT |
-| ALGORITHM | Choose a branch. Turning it from HOME also opens EDIT. |
+| SELECT | Inspect groups on HOME or set glide on Grow |
+| ALGORITHM | Choose a branch. Turning it from HOME also opens Grow. |
 | PLAY while stopped | Tap to switch between Keys and Bulb. Hold at least 650 ms to generate a fresh set of branches. |
 | OCT− / OCT+ | Shift down or up, up to three octaves each way |
 
@@ -89,11 +91,11 @@ Plant changes the working sound. **SAVE** is a separate step. You get one undo f
 
 </details>
 
-1. Tap **SEL** to enter Genes. Turn **ALGORITHM** to **OSCILLATORS**. Each of the 12 groups exposes four of the 48 genes.
+1. Tap **EDIT** to enter Genes. Turn **ALGORITHM** to **OSCILLATORS**. Each of the 12 groups exposes four of the 48 genes.
 2. Turn **SELECT** to **Wave B**. Tap **SEL** to lock it. The prompt now says **UNLOCK**, the action available on the next tap.
-3. Go back to EDIT and try another branch. A locked gene keeps its own value through mutation and planting. You can still edit it deliberately with its knob.
+3. Tap **EDIT** again to return to Grow and try another branch. A locked gene keeps its own value through mutation and planting. You can still edit it deliberately with its knob.
 
-**ENV**, **LFO** and **FX** jump to related groups. Tap the same button again or turn **ALGORITHM** to move through its groups. **SEL** opens the full editor.
+**ENV**, **LFO** and **FX** jump to related groups. Tap the same button again or turn **ALGORITHM** to move through its groups. **EDIT** opens the full editor.
 
 ## Save and recall
 

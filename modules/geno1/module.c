@@ -51,7 +51,7 @@ static void end_preview(void);
 
 static uint32_t rendered,update,last_ms,last_voices,notice_end,last_frame,last_motion;
 static const char *notice;
-// Only the display rewinds. The seed is committed once, on EDIT release.
+// Only the display rewinds. The seed is committed once, on SEL release.
 // These exported diagnostics are sampled from emulator RAM, never from audio.
 enum { PLANT_MS=630 };
 volatile unsigned plant_start_grow,plant_redraws,plant_elapsed_ms,plant_frame,plant_last_pose;
@@ -74,7 +74,7 @@ static void glide_readout(void){
  readout[n++]='0'+v%10;readout[n++]='%';readout[n]=0;tell(readout);
 }
 static void press(unsigned id,unsigned key,unsigned vel,unsigned branch){
- if(vel){dismiss();end_preview();confirm_slot=-1;if(gesture==HB_BTN_EDIT)gesture=0;}
+ if(vel){dismiss();end_preview();confirm_slot=-1;if(gesture==HB_BTN_EDIT||(view==GROW_VIEW&&gesture==HB_BTN_SEL))gesture=0;}
  if(vel&&!draft.mode){cancel_plant();dirty=1;draft.branch=branch;publish();}
  rhythm_note(id,key,vel,draft.branch);
  if(vel&&rhythm.recording)update++;
@@ -205,7 +205,7 @@ static void button_released(unsigned id){
   tell("APPLIED  /  SEL UNDO");return;
  }
  if(id==HB_BTN_SEL&&rhythmic()){
-  if(held<SEQ_HOLD_MS)page(GENES_VIEW);
+  if(held<SEQ_HOLD_MS)page(GROW_VIEW);
   else if(rhythm.recording)tell("STOP REC FIRST");
   else{notice=0;generator_page=view==SEQ_VIEW;shape_page=view==ARP_VIEW;update++;}
   return;
@@ -237,7 +237,7 @@ static void button_released(unsigned id){
  if(id==HB_BTN_PLAY){
   if(held>=650){cancel_plant();snapshot();dirty=1;reroll();tell("Reseed");}
   else{dirty=1;draft.mode^=1;publish();tell(draft.mode?"Keys":"Bulb");}
- }else if(id==HB_BTN_EDIT&&view==GROW_VIEW){
+ }else if(id==HB_BTN_SEL&&view==GROW_VIEW){
   if(held>=650){
    cancel_plant();
    if(undo_ready){dirty=1;draft=previous;publish();undo_ready=0;tell("Undone");}
@@ -405,8 +405,8 @@ static void ui(uint32_t ev,int32_t arg){
    tell(names[octave+3]);}
   break;
  case HB_BTN_EDIT:
-  if(view!=GROW_VIEW)page(GROW_VIEW);
-  else{gesture=id;gesture_start=H->ms();}
+  // SEL locks in Genes, so EDIT also provides a direct way back.
+  page(view==GENES_VIEW?GROW_VIEW:GENES_VIEW);
   break;
  case HB_BTN_ENV:
   cursor=view==ENV_VIEW&&cursor/4==4?20:16;page(ENV_VIEW);break;
@@ -415,9 +415,9 @@ static void ui(uint32_t ev,int32_t arg){
  case HB_BTN_FX:
   cursor=view!=SPACE_VIEW?40:cursor/4==10?44:cursor/4==11?36:40;page(SPACE_VIEW);break;
  case HB_BTN_SEL:
-  if(rhythmic()){gesture=id;gesture_start=H->ms();}
+  if(rhythmic()||view==GROW_VIEW){gesture=id;gesture_start=H->ms();}
   else if(view==GENES_VIEW){dirty=1;notice=0;edit_gene(gene_id(cursor),-1);update++;}
-  else page(GENES_VIEW);
+  else page(GROW_VIEW);
   break;
  case HB_BTN_ARP:
   arp_jump=view==ARP_VIEW;
@@ -545,7 +545,7 @@ static void refresh_lights(unsigned full){
   }
  }
  unsigned on=oct_press,dim=octave<0?1:octave>0?2:0;
- static const uint8_t mode_led[]={HB_BTN_HOME,HB_BTN_EDIT,HB_BTN_SEL,HB_BTN_FX,HB_BTN_GLO,HB_BTN_ENV,HB_BTN_LFO,HB_BTN_ARP,HB_BTN_SEQ};
+ static const uint8_t mode_led[]={HB_BTN_HOME,HB_BTN_SEL,HB_BTN_EDIT,HB_BTN_FX,HB_BTN_GLO,HB_BTN_ENV,HB_BTN_LFO,HB_BTN_ARP,HB_BTN_SEQ};
  on|=1u<<mode_led[view];
  if(rhythm.running==ARP_VIEW)dim|=1u<<HB_BTN_ARP;
  if(rhythm.running==SEQ_VIEW)dim|=1u<<HB_BTN_SEQ;

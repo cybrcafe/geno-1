@@ -75,7 +75,7 @@ static void mock_blit(int32_t x,int32_t y,int32_t w,int32_t h,const uint16_t *fb
 }
 static void draw_step(void){now+=125;hb_module.draw(0);}
 static void check_panel(int expected){
- static const unsigned buttons[]={HB_BTN_HOME,HB_BTN_EDIT,HB_BTN_SEL,HB_BTN_FX,HB_BTN_GLO,HB_BTN_ENV,HB_BTN_LFO,HB_BTN_ARP,HB_BTN_SEQ};
+ static const unsigned buttons[]={HB_BTN_HOME,HB_BTN_SEL,HB_BTN_EDIT,HB_BTN_FX,HB_BTN_GLO,HB_BTN_ENV,HB_BTN_LFO,HB_BTN_ARP,HB_BTN_SEQ};
  hb_module.draw(1);assert(view==expected);
  for(int j=0;j<9;j++)assert((leds[buttons[j]]==1)==(j==expected));
 }
@@ -172,22 +172,22 @@ static void sequence_sweep(void){
 static void test_plant(const hb_host_t *h){
  saved=used=installed=0;
  assert(!hb_module.init(h));
- TAP(EDIT);check_panel(GROW_VIEW);
+ TAP(SEL);check_panel(GROW_VIEW);
  Seed idle=draft;unsigned gen=generation;assert(!idle.grow&&!undo_ready);
- TAP(EDIT);assert(!memcmp(&idle,&draft,sizeof idle)&&!undo_ready&&!planting&&generation==gen);
+ TAP(SEL);assert(!memcmp(&idle,&draft,sizeof idle)&&!undo_ready&&!planting&&generation==gen);
  TURN(ALGORITHM,7-draft.branch);TURN(KNOB1,40);TURN(KNOB1,-3);
  assert(draft.grow==37&&draft.branch==7);
  Seed original=draft;
  float grown[48];
  for(int i=0;i<48;i++)grown[i]=lerp(original.g[i],plants[live].child[7][i],.37f);
- // A note on EDIT down cancels the pending commit, even in Keys mode.
- DOWN(EDIT);hb_module.ui(HB_EV_KEY_DOWN|7,100);UP(EDIT);hb_module.ui(HB_EV_KEY_UP|7,0);
+ // A note on SEL down cancels the pending commit, even in Keys mode.
+ DOWN(SEL);hb_module.ui(HB_EV_KEY_DOWN|7,100);UP(SEL);hb_module.ui(HB_EV_KEY_UP|7,0);
  assert(!planting&&!undo_ready&&!memcmp(&original,&draft,sizeof original));
  // Plant directly before 32-bit ms rollover, two ms after a full redraw.
- now=UINT32_MAX-161;DOWN(EDIT);now+=78;hb_module.draw(1);
+ now=UINT32_MAX-161;DOWN(SEL);now+=78;hb_module.draw(1);
  uint16_t top[29*240],rim[8*240];
  memcpy(top,screen,sizeof top);memcpy(rim,screen+193*240,sizeof rim);
- now+=2;UP(EDIT);unsigned t=now;
+ now+=2;UP(SEL);unsigned t=now;
  assert(planting&&plant_start_grow==37&&undo_ready&&!draft.grow&&!draft.branch);
  assert(draft.salt!=original.salt&&valid(&draft)&&!memcmp(&previous,&original,sizeof original));
  assert(!memcmp(&plants[live].seed,&draft,sizeof draft));
@@ -197,8 +197,8 @@ static void test_plant(const hb_host_t *h){
  Seed committed=draft;gen=generation;int b=blits;
  for(unsigned dt=0;dt<=630;dt++){
   now=t+dt;
-  if(dt==5)DOWN(EDIT);
-  if(dt==85)UP(EDIT); // No-op at zero must not restart the clock.
+  if(dt==5)DOWN(SEL);
+  if(dt==85)UP(SEL); // No-op at zero must not restart the clock.
   hb_module.draw(0);
   assert(generation==gen&&!memcmp(&draft,&committed,sizeof committed));
   if(dt<630){
@@ -212,34 +212,34 @@ static void test_plant(const hb_host_t *h){
  now+=90;hb_module.draw(0);assert(blits==b+14);
  printf("PASS Plant from 37%%, %u timed poses, settle at %u ms, last 0x%08x, zero-growth tap and 32-bit wrap\n",
         plant_redraws,plant_elapsed_ms,plant_last_pose);
- HOLD(EDIT);assert(!memcmp(&original,&draft,sizeof original)&&!undo_ready);
+ HOLD(SEL);assert(!memcmp(&original,&draft,sizeof original)&&!undo_ready);
  // A K1 delta applies to the actual zero, never to the interpolated pose.
- TAP(EDIT);hb_module.draw(0);assert(plant_frame);now++;TURN(KNOB1,1);hb_module.draw(0);
+ TAP(SEL);hb_module.draw(0);assert(plant_frame);now++;TURN(KNOB1,1);hb_module.draw(0);
  assert(!planting&&!plant_frame&&!notice&&draft.grow==1);
- TURN(KNOB1,-6);assert(!draft.grow);TAP(EDIT);HOLD(EDIT);
+ TURN(KNOB1,-6);assert(!draft.grow);TAP(SEL);HOLD(SEL);
  assert(!memcmp(&original,&draft,sizeof original));
  // Forced redraw at the final animated millisecond. Cleanup must bypass throttling.
- TAP(EDIT);now+=629;hb_module.draw(1);assert(plant_frame==((37u<<16)|630u));
+ TAP(SEL);now+=629;hb_module.draw(1);assert(plant_frame==((37u<<16)|630u));
  now++;hb_module.draw(0);assert(!plant_frame&&!planting&&!notice);
- HOLD(EDIT);TAP(EDIT);hb_module.draw(0);TURN(ALGORITHM,-1);hb_module.draw(0);
+ HOLD(SEL);TAP(SEL);hb_module.draw(0);TURN(ALGORITHM,-1);hb_module.draw(0);
  assert(draft.branch==11&&!planting&&!notice&&!plant_frame);
- HOLD(EDIT);TAP(EDIT);hb_module.draw(0);
+ HOLD(SEL);TAP(SEL);hb_module.draw(0);
  hb_module.note(0,67,100);hb_module.note(0,67,0);assert(planting);
  TAP(PLAY);assert(!draft.mode);hb_module.note(0,65,110);hb_module.note(0,65,0);hb_module.draw(0);
  assert(!planting&&!plant_frame&&draft.branch==5&&notice&&strcmp(notice,"Planted"));
- HOLD(EDIT);TAP(EDIT);hb_module.draw(0);HOLD(PLAY);hb_module.draw(0);
+ HOLD(SEL);TAP(SEL);hb_module.draw(0);HOLD(PLAY);hb_module.draw(0);
  assert(!planting&&!plant_frame&&notice&&!strcmp(notice,"Reseed"));
- HOLD(EDIT);assert(!memcmp(&draft,&committed,sizeof committed));
- TURN(KNOB1,100);TAP(EDIT);hb_module.draw(0);assert(plant_start_grow==100);
+ HOLD(SEL);assert(!memcmp(&draft,&committed,sizeof committed));
+ TURN(KNOB1,100);TAP(SEL);hb_module.draw(0);assert(plant_start_grow==100);
  TAP(HOME);check_panel(PLAY_VIEW);assert(!planting&&!plant_frame&&last_frame==(now/125u)%32u);
- TAP(EDIT);check_panel(GROW_VIEW);assert(!plant_frame&&!last_frame&&!notice);
- HOLD(EDIT);assert(draft.grow==100);TAP(EDIT);hb_module.draw(0);
+ TAP(SEL);check_panel(GROW_VIEW);assert(!plant_frame&&!last_frame&&!notice);
+ HOLD(SEL);assert(draft.grow==100);TAP(SEL);hb_module.draw(0);
  Seed before_bank=draft;TAP(GLO);check_panel(PRESET_VIEW);assert(!planting&&!plant_frame);
- TURN(SELECT,1);DOWN(PLAY);assert(audition);TAP(EDIT);UP(PLAY);check_panel(GROW_VIEW);
+ TURN(SELECT,1);DOWN(PLAY);assert(audition);TAP(EDIT);UP(PLAY);check_panel(GENES_VIEW);TAP(EDIT);check_panel(GROW_VIEW);
  assert(!audition&&!planting&&!last_frame&&!memcmp(&draft,&before_bank,sizeof draft));
- HOLD(EDIT);TAP(EDIT);TAP(GLO);TURN(SELECT,1);TAP(SEL);
+ HOLD(SEL);TAP(SEL);TAP(GLO);TURN(SELECT,1);TAP(SEL);
  assert(view==PLAY_VIEW&&!planting&&!undo_ready&&!draft.grow);
- TAP(EDIT);TURN(KNOB1,17);TAP(EDIT);hb_module.draw(0);
+ TAP(SEL);TURN(KNOB1,17);TAP(SEL);hb_module.draw(0);
  assert(planting&&!draft.grow&&!draft.branch&&plant_start_grow==17);
  Seed to_save=draft;TAP(SAVE);assert(saving&&!planting);TURN(SELECT,9-choice);TAP(SAVE);
  to_save.slot=9;assert(saved==232&&used==5568&&view==PLAY_VIEW&&!undo_ready);
@@ -254,7 +254,7 @@ int main(void){
  for(unsigned n=1;n<=32;n++){draw_step();assert(last_frame==n%32);}
  assert(blits==33&&view==PLAY_VIEW&&inspect==-1);
  TURN(SELECT,3);draw_step();assert(inspect==3&&blits==34);draw_step();assert(blits==34);
- TAP(SEL);check_panel(2);assert(view==GENES_VIEW&&cursor==12&&gene_id(cursor)==8);
+ TAP(EDIT);check_panel(2);assert(view==GENES_VIEW&&cursor==12&&gene_id(cursor)==8);
  TURN(SELECT,-1);assert(cursor==15);TURN(SELECT,1);assert(cursor==12);
  TURN(ALGORITHM,-3);assert(cursor==0&&!memcmp(&draft,&start,sizeof draft));
  const uint8_t expected[48]={0,1,2,5,4,3,40,39,36,6,7,41,8,9,10,11,19,20,21,22,15,16,17,18,12,13,14,42,23,24,37,38,25,26,27,43,28,29,30,31,32,33,34,35,44,45,46,47};
@@ -276,27 +276,27 @@ int main(void){
  TAP(HOME);check_panel(0);assert(inspect==-1);
  TAP(ENV);check_panel(5);assert(cursor==16);TAP(ENV);assert(cursor==20);
  TURN(ALGORITHM,1);assert(cursor==16);TURN(SELECT,-1);assert(cursor==19);
- TURN(KNOB1,4);assert(cursor==16);TAP(SEL);check_panel(2);assert(cursor==16);
+ TURN(KNOB1,4);assert(cursor==16);TAP(EDIT);check_panel(2);assert(cursor==16);
  TAP(LFO);check_panel(6);assert(cursor==28);TAP(LFO);assert(cursor==32);TURN(ALGORITHM,1);assert(cursor==28);
- TURN(KNOB2,4);assert(cursor==29);TAP(SEL);check_panel(2);assert(cursor==29);
+ TURN(KNOB2,4);assert(cursor==29);TAP(EDIT);check_panel(2);assert(cursor==29);
  TAP(FX);check_panel(3);assert(cursor==40);TAP(FX);assert(cursor==44);
- TURN(KNOB3,4);assert(cursor==46);TAP(SEL);assert(view==GENES_VIEW&&cursor==46&&!locked(&draft,46));
+ TURN(KNOB3,4);assert(cursor==46);TAP(EDIT);assert(view==GENES_VIEW&&cursor==46&&!locked(&draft,46));
  TAP(SEL);assert(locked(&draft,46));TAP(SEL);assert(!locked(&draft,46));
  TAP(FX);TAP(FX);TAP(FX);assert(cursor==36);TURN(ALGORITHM,-1);assert(cursor==44);TURN(ALGORITHM,1);assert(cursor==36);
  TAP(HOME);TAP(GLO);check_panel(4);TAP(GLO);check_panel(0);
  puts("PASS 32 idle frames, inspect/freeze, SEL focus, all 48 K1-K4 bindings and locks, both wrap directions, ENV/LFO/FX subsets");
  draft=start;publish();int b=draft.branch;
- TAP(EDIT);check_panel(1);assert(!memcmp(&draft,&start,sizeof draft));
- // Encoder movement during an EDIT press must not accidentally commit a Plant.
- DOWN(EDIT);TURN(KNOB1,1);UP(EDIT);TURN(KNOB1,-1);assert(!memcmp(&draft,&start,sizeof draft));
+ TAP(SEL);check_panel(1);assert(!memcmp(&draft,&start,sizeof draft));
+ // Encoder movement during an SEL press must not accidentally commit a Plant.
+ DOWN(SEL);TURN(KNOB1,1);UP(SEL);TURN(KNOB1,-1);assert(!memcmp(&draft,&start,sizeof draft));
  TAP(HOME);
  TURN(ALGORITHM,-1);assert(view==GROW_VIEW&&draft.branch==(b+11)%12);draw_step();
  TURN(SELECT,100);assert(draft.glide==100);draw_step();
  TURN(KNOB1,80);TURN(KNOB2,50);TURN(KNOB3,-100);TURN(KNOB4,-3);
  assert(draft.grow==80&&draft.mutate==45&&!draft.space&&draft.poly==3);
  Seed pre=draft;
- TAP(EDIT);assert(pre.salt!=draft.salt);HOLD(EDIT);assert(!memcmp(&pre,&draft,sizeof pre));
- HOLD(PLAY);assert(draft.salt!=pre.salt&&!memcmp(pre.g,draft.g,sizeof pre.g));HOLD(EDIT);assert(!memcmp(&pre,&draft,sizeof pre));
+ TAP(SEL);assert(pre.salt!=draft.salt);HOLD(SEL);assert(!memcmp(&pre,&draft,sizeof pre));
+ HOLD(PLAY);assert(draft.salt!=pre.salt&&!memcmp(pre.g,draft.g,sizeof pre.g));HOLD(SEL);assert(!memcmp(&pre,&draft,sizeof pre));
  TAP(PLAY);assert(!draft.mode);for(int i=0;i<12;i++){hb_module.ui(HB_EV_KEY_DOWN|i,110);assert(draft.branch==i);hb_module.ui(HB_EV_KEY_UP|i,0);}
  TAP(PLAY);hb_module.ui(HB_EV_KEY_DOWN|1,112);assert(draft.branch==11);
  int32_t buf[512]={0};hb_module.render(buf,256);assert(activity);
@@ -423,7 +423,7 @@ int main(void){
  assert(sound(96));draw_step();assert(rhythm.held==2&&rhythm.step!=255);
  arp_sweep();
  hb_module.ui(HB_EV_KEY_UP|7,0);hb_module.note(0,64,0);sound(30);assert(!rhythm.held);
- TAP(SEL);check_panel(2);assert(rhythm.running==ARP_VIEW);
+ TAP(SEL);check_panel(1);TAP(EDIT);check_panel(2);assert(rhythm.running==ARP_VIEW);
  TAP(PLAY);assert(!rhythm.running);
  TAP(SEQ);check_panel(8);TURN(KNOB1,-20);TURN(KNOB2,16-(int)rhythm.length);TURN(KNOB3,5);
  assert(rhythm.bpm==100&&rhythm.length==16&&rhythm.gate==60&&rhythm.rate==ARP_DEFAULT_RATE);
@@ -474,7 +474,7 @@ int main(void){
  puts("PASS 100 immediate PRESETS, edit cache, first-turn skip, direct mode keys, 8 ARP banks, held revoice, GRID back, recording and save guards, zero writes");
 
  // Check 100 stable IDs in both orders and seven disjoint families.
- int groups[100]={0},buttons[]={8,6,3,2,7,4,5,10,11};
+ int groups[100]={0},buttons[]={8,3,6,2,7,4,5,10,11};
  for(int v=0;v<9;v++){
   hb_module.ui(HB_EV_BTN_DOWN|buttons[v],0);now+=70;hb_module.ui(HB_EV_BTN_UP|buttons[v],0);
   check_panel(v);

@@ -87,7 +87,7 @@ static const char *const shortname[]={"WAV A","WAV B","BLEND","X FM","RATIO","TU
 #include "labels.h"
 static int percent(const Seed *s,int i){return (int)(s->g[i]*100+.5f);}
 static void header(int page,int focus,unsigned voices,int poly){
- static const char *const titles[]={"HOME","EDIT","SEL","FX","GLO","ENV","LFO","ARP","SEQ"};
+ static const char *const titles[]={"HOME","GROW","GENES","FX","GLO","ENV","LFO","ARP","SEQ"};
  mono(47,11,"GENO-1",2,IVORY);
  for(int j=10;j<25;j++)pixel(90,j,DIM);
  mono(101,14,">",1,LIME);type(137,23,titles[page],1,LIME);
@@ -211,7 +211,7 @@ static void grow(const Seed *s,unsigned voices,const char *msg,unsigned frame){
  layer(spr_vessel);layer(spr_rim);symbiote(s->grow,frame);halfblit(spr_ports,pal_ports);layer(spr_rail);
  if(msg)mono(120,37,msg,1,LIME);else patch(s);
  mode(s);mono(24,116,"SELECT",1,FOG);mono(24,128,"GLIDE",1,LIME);mono(216,128,"ALG",1,FOG);
- mono(26,154,"EDIT",1,DIM);mono(26,165,"PLANT",1,IVORY);
+ mono(26,154,"SEL",1,DIM);mono(26,165,"PLANT",1,IVORY);
 
  mono(214,154,"HOLD",1,DIM);mono(214,165,"UNDO",1,IVORY);
  for(int j=0;j<12;j++){
@@ -272,6 +272,7 @@ static void edit_page(const Seed *s,int focus,int mode_id,const char *msg,unsign
  mono(30,205,"ID",1,DIM);
  char t[4];digits(t,id+1,1,0);mono(30,218,t,1,IVORY);
  type(120,220,labels[id],1,IVORY);
+ mono(120,201,"EDIT > GROW",1,FOG);
   mono(210,205,"SEL",1,DIM);
 
  mono(210,218,locked(s,id)?"UNLOCK":"LOCK",1,locked(s,id)?LIME:FOG);
@@ -299,6 +300,7 @@ static void presets(int slot,unsigned used,unsigned oldmask,int hear,const char 
   mono(30,205,"SELECT",1,FOG);mono(30,218,"SLOT",1,IVORY);
   mono(90,205,"SAVE",1,FOG);mono(90,218,"WRITE",1,LIME);
   mono(150,205,"HOME",1,FOG);mono(150,218,"EXIT",1,IVORY);
+ mono(120,201,"EDIT > GROW",1,FOG);
   mono(210,205,"GLO",1,FOG);mono(210,218,"CANCEL",1,IVORY);
  }else{
  mono(30,205,"PLAY",1,FOG);mono(30,218,rhythm.running?"STOP":"HEAR",1,LIME);

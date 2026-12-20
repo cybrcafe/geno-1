@@ -76,10 +76,12 @@ with sync_playwright() as p:
  tap(7);turn(1,3);turn(0,2);assert check(15)==32
  key(12);wait('read(3)===32');pg.mouse.up();assert check(3)==24
  tap(7);assert check(3)==24 and check(2)==0
- tap(6);turn(1,4);turn(2,54);assert check(12)==54
- tap(6);assert check(12)==0
- hold(6,780);assert check(12)==54
- tap(6);assert check(12)==0
+ tap(3);turn(1,4);turn(2,54);assert check(12)==54
+ tap(6);assert chk(2)==2 and chk(12)==54
+ tap(6);assert chk(2)==1 and chk(12)==54
+ tap(3);assert check(12)==0
+ hold(3,780);assert check(12)==54
+ tap(3);assert check(12)==0
  pg.locator('#hush').click()
  wait('!read(8)&&!read(38)')
  tap(9);turn(0,3);tap(9);assert check(10)==1 and check(3)==3
@@ -113,9 +115,9 @@ with sync_playwright() as p:
  print('PASS Pin Rush, Shape back, held chord release, 5:1 → 1/8, disarm, no console errors')
 
  pg.reload()
- for i,v in [(2,3),(3,2),(4,5),(5,6),(6,1),(7,4),(8,0),(10,7),(11,8)]:
+ for i,v in [(2,3),(6,2),(4,5),(5,6),(3,1),(7,4),(8,0),(10,7),(11,8)]:
   tap(i);assert chk(2)==v
- tap(8);tap(3);turn(0,1);tap(3);assert chk(20)
+ tap(8);tap(6);turn(0,1);tap(3);assert chk(20)
  tap(3);assert not chk(20)
  tap(8);tap(0);assert chk(25)==2;tap(1);assert chk(25)==3
  print('PASS all nine modes, lock and unlock, octave, main control map')

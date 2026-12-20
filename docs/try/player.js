@@ -284,13 +284,13 @@ window.addEventListener("keydown",e=>{
 window.addEventListener("keyup",e=>release("c"+(e.code||e.key)));
 
 const help=[
- "Play A + D + G for a chord. K1 grows the sound, K2 sets mutation, K3 space and K4 voices. Turn ALGORITHM to explore branches.",
- "ALGORITHM selects a branch. K1 grows it. Tap EDIT to plant or hold EDIT to undo. SELECT adjusts glide.",
- "ALGORITHM chooses a group. K1–K4 edit the four genes. SELECT focuses a gene. Tap SEL to lock or unlock.",
- "ALGORITHM steps through FX groups. K1–K4 edit values. SEL opens all genes.",
+ "Play A + D + G for a chord. K1 grows the sound, K2 sets mutation, K3 space and K4 voices. SEL opens Grow. EDIT opens Genes.",
+ "ALGORITHM selects a branch. K1 grows it. Tap SEL to plant or hold SEL to undo. SELECT adjusts glide.",
+ "ALGORITHM chooses a group. K1–K4 edit the four genes. SELECT focuses a gene. Tap SEL to lock or unlock. EDIT returns to Grow.",
+ "ALGORITHM steps through FX groups. K1–K4 edit values. EDIT opens all genes.",
  "ALGORITHM chooses a family. SELECT browses. Hold PLAY to listen, release, then tap SEL to load. GLO cancels.",
- "ENV or ALGORITHM switches envelope groups. K1–K4 edit values. SEL opens all genes.",
- "LFO or ALGORITHM switches modulation groups. K1–K4 edit values. SEL opens all genes.",
+ "ENV or ALGORITHM switches envelope groups. K1–K4 edit values. EDIT opens all genes.",
+ "LFO or ALGORITHM switches modulation groups. K1–K4 edit values. EDIT opens all genes.",
  "Hold ARP to arm or disarm. K1–K4 set tempo, rate, gate and order. ALGORITHM skips rate groups. Hold SEL for Shape.",
  "Hold SEL for Generate. Tap SEQ for Grid or Notes, hold to toggle a step. K1–K4 set tempo, length, gate and pitch."
 ];
