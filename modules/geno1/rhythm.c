@@ -5,6 +5,7 @@ enum { R_ARP=7, R_SEQ=8, NKEYS=16, NQUEUE=64, QUARTER=44100*60 };
 #define CLOCK_ID 0xfffffffeu
 volatile Rhythm rhythm;
 unsigned arp_armed;
+volatile unsigned seq_sound[3];
 // Retain the last nonzero pitch of each muted step independent of length.
 static uint8_t last_pitch[SEQ_CAPACITY];
 typedef struct {unsigned id;uint8_t key,vel,branch;} Key;
@@ -22,6 +23,7 @@ static uint8_t ratios[ARP_RATE_COUNT][2];
 #include "composer.inc"
 void rhythm_init(void){
  music_init();
+ for(unsigned i=0;i<3;i++)seq_sound[i]=0;
  arp_armed=0;
  static const uint8_t first[]={60,67,0,70,63,0,65,58};
  for(unsigned i=0;i<ARP_RATE_COUNT;i++){
@@ -292,6 +294,8 @@ RT void rhythm_render(int32_t *out,uint32_t count){
      remaining[l]=len>n-step?n-step:len;
      vel=l?e->vel[l-1][step]:p?p->velocity[step]:step_velocity[step];
      branch=s->mode?s->branch:key%12;
+     unsigned sound=seq_sound[l];
+     if(sound&255u)branch=PART_EVENT+l*2+(sound>>8);
      enqueue(CLOCK_ID-l,key,vel,branch);sounding|=bit;budget--;held_tone[l]=key;
      if(!note)note=key;
     }

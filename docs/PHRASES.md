@@ -84,6 +84,12 @@ K2 cycles Minor, Dorian, Major, Phrygian and Harmonic Minor. K3 sets **8–64** 
 
 In the browser the **Part**, **Hold − / +** and **Seek** buttons perform the two-control gestures. **Hold SEQ alone changes a step** when REC is off. Use a short tap to change views.
 
+### Give each part a different sound
+
+With **REC off**, hold **SEQ** and turn **K3** to select **A**, **B** or **C**. Then hold **SEQ** and turn **PRESETS** to pick that part’s sound. **Follow Main** is the default: it uses the patch under the live keys. Turn backward from the first factory preset to get back to Follow Main. The part sound can be one of the 100 factory presets or an occupied user slot; the LCD shows its name. In the browser, use **Sound − / +** next to the Part button.
+
+Changing a part’s sound does not rewrite its notes or affect other parts, the arp or the live keys. The next note uses the new sound, and held notes keep the previous sound. The three parts share the main effects and voice limit. Like the sequence, sound assignments last until restart; **SAVE** still saves only a patch.
+
 ### Record two notes and hold the first
 
 ![A four-step C4 with continuations on steps 02 to 04](guide/held.png)

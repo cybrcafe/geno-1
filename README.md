@@ -32,14 +32,16 @@ A six-voice genetic synthesizer for the **M‑VAVE FM‑1**. Start with a glass 
 | Change its character | [Grow and plant](docs/PLAYING.md#grow-and-plant) a branch or use **EDIT** to open Genes and **SEL** to lock individual values across **48 genes**. |
 | Make a part move | [Generate a phrase](docs/PHRASES.md#call-and-response), edit three parts across 64 steps, or [arm the arpeggiator](docs/PHRASES.md#held-key-arp) and play a chord without starting PLAY. |
 
-## Download v18
+**New in v19:** A, B and C can each play a different sound. With REC off in SEQ, hold **SEQ + turn K3** to choose the part, then **SEQ + turn PRESETS** to choose its sound. All three default to **Follow Main**.
+
+## Download v19
 
 > [!WARNING]
-> This is experimental **full FM‑1 firmware**. GENO-1 v18 was tested on a physical FM-1 by Cyber Café and passed emulator checks. Read the [backup, install and recovery guide](docs/FIRMWARE.md) before changing an instrument. **SAVE stores a sound only. Patterns are temporary.**
+> This is experimental **full FM‑1 firmware**. v19 passed browser and FM‑1 emulator checks. Read the [backup, install and recovery guide](docs/FIRMWARE.md) before changing an instrument. **SAVE stores a sound only. Patterns are temporary.**
 
-[Release notes](https://github.com/cybrcafe/geno-1/releases/tag/v18) · [Firmware · 611,118 bytes](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18.fwsc) · [Source ZIP](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18-source.zip) · [SHA-256](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18.sha256) · [Notices](https://github.com/cybrcafe/geno-1/releases/download/v18/NOTICES.txt)
+[Release notes](https://github.com/cybrcafe/geno-1/releases/latest) · [Firmware · 611,118 bytes](https://github.com/cybrcafe/geno-1/releases/download/v19/GENO-1-v19.fwsc) · [Source ZIP](https://github.com/cybrcafe/geno-1/releases/download/v19/GENO-1-v19-source.zip) · [SHA-256](https://github.com/cybrcafe/geno-1/releases/download/v19/GENO-1-v19.sha256) · [Notices](https://github.com/cybrcafe/geno-1/releases/download/v19/NOTICES.txt)
 
-GENO-1 boots directly from the standalone package. A prior Dock install is unnecessary. The application reports `FM-1_94801`. Verify the file by hash and read the [v18 release notes](RELEASE.md). The [earlier pre1 release](https://github.com/cybrcafe/geno-1/releases/tag/v18-pre1) reports `FM-1_949`.
+GENO-1 boots directly from the standalone package. A prior Dock install is unnecessary. The application reports `FM-1_94801`. Verify the file by hash and read the [v19 release notes](RELEASE.md). The [earlier pre1 release](https://github.com/cybrcafe/geno-1/releases/tag/v18-pre1) reports `FM-1_949`.
 
 ## Source and credits
 

@@ -33,6 +33,7 @@ void ev(unsigned time,unsigned kind,unsigned id,int amount){millis=time;hb_modul
 unsigned paint(unsigned time){millis=time;hb_module.draw(0);return (unsigned)screen;}
 unsigned check(unsigned k){
  unsigned v[]={leds,frames,view,draft.slot,rhythm.running,rhythm.held,rhythm.pitch,rhythm.rate,activity,intro,writes,seq_grid,draft.grow,events_lost,rhythm.recording,choice,saving,rhythm.cursor,rhythm.length,arp_focus,locked(&draft,gene_id(cursor)),draft.mode,occupied,section13,arp_armed,octave+3,generator_page,shape_page,previewing,can_undo,recipe.seed,recipe.style,recipe.length,rhythm.order,arp_opts.pin,arp_opts.reach,arp_opts.path,rhythm.step,tail,form,lane,seq_len(lane,rhythm.cursor),recipe.root,recipe.scale,recipe.space};
+ if(k>=45&&k<48)return seq_sound[k-45]&255u;
  if(k>=100&&k<164)return rhythm.notes[k-100];
  if(k>=200&&k<264)return candidate()->pitch[k-200];
  if(k>=300&&k<492)return seq_note((k-300)/64,(k-300)%64);

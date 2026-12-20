@@ -340,7 +340,10 @@ static void performance(int page,const char *msg,unsigned frame,int focus){
  }else mono(120,37,arp_armed?(rhythm.held?"AUTO   RELEASE TO STOP":"ARMED   HOLD KEYS"):running==SEQ_VIEW?"SEQ ON   PLAY > STOP":running==ARP_VIEW?(rhythm.held?"ON   PLAY > STOP":"ON   HOLD A CHORD"):"OFF   PLAY > START",1,LIME);
  if(!seq)mono(120,53,arp_armed?"HOLD ARP OFF / SEL SHAPE":"HOLD ARP ARM / SEL SHAPE",1,FOG);
  else if(!rec){
-  mono(74,51,"HOLD SEL > GENERATE",1,FOG);
+  int slot=(int)(seq_sound[lane]&255u)-1;
+  if(slot>=0){Seed label;label.slot=slot;char shortname[24];patch_text(shortname,&label,0);mono(84,51,shortname,1,LIME);}
+  else mono(84,51,"SOUND: FOLLOW MAIN",1,FOG);
+  mono(120,189,"HOLD SEL GEN / SEQ+PRESETS SOUND",1,FOG);
   char d[8]={'A'+lane,' ','X',0};
   digits(d+3,seq_len(lane,cur),1,0);mono(187,51,d,1,LIME);
  }

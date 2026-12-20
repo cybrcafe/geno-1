@@ -14,6 +14,7 @@
 | **Play the arp without PLAY** | With the sequencer stopped, hold **ARP** to arm it. Hold a chord to start; release all keys to stop. Hold **ARP** again to disarm. **K1–K4** = tempo, rate, gate, order. **ALGORITHM** jumps rate groups; hold **SEL** for Shape. |
 | **Generate a melody** | Tap **SEQ**, then hold **SEL**. **ALGORITHM** picks the style; **SELECT** picks the phrase seed; **EDIT** cycles arrangements. **K1–K4** = root, scale, length, rests. Tap **PLAY** to preview; stop, then hold **EDIT** to apply. Tap **SEQ** to go back. Try **Lead · Reply 16 · 32 steps**: the answer enters at step **17**. |
 | **Edit a sequence** | Tap **SEQ** to swap **Grid / Notes**. Turn **SELECT** to pick a step and **K4** to change pitch. With REC off, hold **SEQ** alone to toggle the step; hold **SEQ + turn K3** to switch part (A/B/C) or **SEQ + turn K4** to change note length. On this screen **K1–K3** = tempo, loop length, gate. |
+| **Give A, B or C its own sound** | With REC off in SEQ, choose the part with **SEQ + K3**, then hold **SEQ + turn PRESETS** to pick a sound. **Follow Main** leaves it on the main patch. |
 | **Step-record** | Tap **REC**. Play a key to enter a note; tap **SEQ** for a rest. Both advance one step. Tap **REC** again to exit. |
 | **Save your sound** | Stop playback and REC, disarm ARP, and let the sound decay. Tap **SAVE**, choose **U01–U28** with **SELECT**, then tap **SAVE** to write; tap again to confirm an occupied slot. **GLO** cancels. |
 

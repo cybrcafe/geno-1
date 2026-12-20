@@ -38,6 +38,9 @@ void rhythm_revoice(unsigned keys_mode,unsigned branch);
 
 
 extern unsigned arp_armed;
+// Low byte: slot+1, or zero for Follow Main. Bit 8 selects the immutable published snapshot.
+extern volatile unsigned seq_sound[3];
+enum { PART_EVENT=12 };
 
 
 enum { PIN_RUSH=4,PEDAL,CROSSOVER,OFFBEAT,HOOK,ORDER_COUNT };

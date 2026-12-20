@@ -35,45 +35,40 @@ static unsigned depth(Seed *s,unsigned lane){
  unsigned sum=old+(locked(s,controls[lane])?0:s->grow);
  return sum>100?100:sum;
 }
-static void publish_as(int graft){
- unsigned next=live^1u,r=draft.salt;Garden *p=&plants[next];
- p->seed=draft;
- // Only a real patch switch detaches a sounding evolving voice from its tree.
- const Garden *prev=plants+live;
- p->family=graft||prev->seed.salt==draft.salt?prev->family:draft.salt;
- p->voice_seed=voice_seed(&draft);
- for(unsigned i=0;i<3;i++)p->macro[i]=(float)depth(&draft,i)*.01f;
+PartSound part_sounds[3][2];
+static void make_children(Garden *p,const Seed *seed){
+ unsigned r=seed->salt;
  for(int b=0;b<12;b++)for(int i=0;i<36;i++){
   float t=(float)(rnd(&r)>>8)*(2.f/16777216.f)-1.f;
   // Preserve the register and attacks. Wider radii unlock interval and FM variations.
-  float radius=draft.mutate*.01f,wild=clip((radius-.20f)*4,0,1);
+  float radius=seed->mutate*.01f,wild=clip((radius-.20f)*4,0,1);
   float weight=1.f;
   if(i==4)weight=0;
   if(i==5||i==26||i==6)weight=.15f+.3f*wild;
   if(i==8||i==10||i==15||i==18||i==23)weight=.27f+.22f*wild;
   if(i==3||i==13)weight=.48f+.7f*wild;
-  float v=clip(draft.g[i]+radius*t*weight,0,1);
+  float v=clip(seed->g[i]+radius*t*weight,0,1);
   if(i==4&&wild>.5f&&(t>.55f||t<-.55f))v=t>0?.75f:0.f;
   if(i==8)v=clip(v,.28f,.65f);
   if(i==10)v=clip(v,0,.85f);
-  p->child[b][i]=locked(&draft,i)?draft.g[i]:v;
+  p->child[b][i]=locked(seed,i)?seed->g[i]:v;
  }
- unsigned extra=draft.salt^0x4a1c373u;
+ unsigned extra=seed->salt^0x4a1c373u;
  for(int b=0;b<12;b++)for(int i=36;i<48;i++){
-  float x=draft.g[i],j=(float)(rnd(&extra)>>8)/8388608.f-1.f;
-  p->child[b][i]=locked(&draft,i)||x==.5f?x:clip(x+j*draft.mutate*.003f,0,1);
+  float x=seed->g[i],j=(float)(rnd(&extra)>>8)/8388608.f-1.f;
+  p->child[b][i]=locked(seed,i)||x==.5f?x:clip(x+j*seed->mutate*.003f,0,1);
  }
  // The new bank breeds in families. Distant children have a common
  // brightness, contour, movement and space direction, with reduced scatter.
- if(draft.motion||draft.model){
+ if(seed->motion||seed->model){
   static const uint8_t family[48]={0,0,0,0,4,4,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,3,3,3,4,2,2,0,0,1,0,0,3,4,3,3};
-  unsigned t=draft.salt^0x7b5d9241u;
+  unsigned t=seed->salt^0x7b5d9241u;
   for(int k=0;k<12;k++){
    float shape[4];
-   for(int d=0;d<4;d++)shape[d]=((float)(rnd(&t)>>8)/8388608.f-1.f)*draft.mutate*.01f;
+   for(int d=0;d<4;d++)shape[d]=((float)(rnd(&t)>>8)/8388608.f-1.f)*seed->mutate*.01f;
    for(int j=0;j<48;j++){
-    int f=family[j];float val=draft.g[j];
-    if(locked(&draft,j)||f==4||(j>=36&&val==.5f)){p->child[k][j]=val;continue;}
+    int f=family[j];float val=seed->g[j];
+    if(locked(seed,j)||f==4||(j>=36&&val==.5f)){p->child[k][j]=val;continue;}
     float weight=(j==8||j==10||j==33||j==15||j==26)?.25f:.66f;
     if(j==16||j==20||j==34)weight=-weight;
     float v=lerp(val,p->child[k][j],.42f)+weight*shape[f];
@@ -83,6 +78,30 @@ static void publish_as(int graft){
    }
   }
  }
+}
+void part_sound_prepare(unsigned lane,unsigned bank,const Seed *seed){
+ PartSound *p=&part_sounds[lane][bank];
+ Seed cooked=*seed;
+ for(unsigned i=0;i<2;i++)p->macro[i]=(float)depth(&cooked,i)*.01f;
+ p->voice_seed=voice_seed(&cooked);
+ // UI is the only publisher; the audio interrupt only reads the live Garden.
+ if(cooked.grow){
+  Garden *temp=&plants[live^1u];
+  make_children(temp,&cooked);
+  float grow=cooked.grow*.01f;
+  for(unsigned i=0;i<GENES;i++) cooked.g[i]=lerp(cooked.g[i],temp->child[cooked.branch][i],grow);
+ }
+ p->seed=cooked;
+}
+static void publish_as(int graft){
+ unsigned next=live^1u;Garden *p=&plants[next];
+ p->seed=draft;
+ // Only a real patch switch detaches a sounding evolving voice from its tree.
+ const Garden *prev=plants+live;
+ p->family=graft||prev->seed.salt==draft.salt?prev->family:draft.salt;
+ p->voice_seed=voice_seed(&draft);
+ for(unsigned i=0;i<3;i++)p->macro[i]=(float)depth(&draft,i)*.01f;
+ make_children(p,&draft);
  FENCE();live=next;generation++;
 }
 void publish(void){publish_as(0);}
@@ -192,9 +211,9 @@ static const Seed aether[8]={
 };
 #include "drift.h"
 #include "atlas.h"
-void factory(unsigned index){
+int factory_seed(Seed *out,unsigned index){
  if(index>=18){
-  if(index>=FACTORIES)return;
+  if(index>=FACTORIES)return 0;
   const uint8_t *row=atlas[index-18];
   Seed t;for(unsigned i=0;i<sizeof t;i++)((uint8_t*)&t)[i]=0;
   for(unsigned i=0;i<48;i++)t.g[i]=(float)row[i]*.01f;
@@ -202,7 +221,7 @@ void factory(unsigned index){
   t.salt=0x11344ab1u+0x9e3779b9u*index;
   t.mutate=row[64];t.glide=row[65];t.space=row[66];t.poly=6;
   t.mode=1;t.branch=index%12;t.slot=index+SLOTS;t.tag=0x334f4e47u;t.version=3;
-  draft=t;publish();return;
+  *out=t;return 1;
  }
 #ifdef DRIFT_BANK
  // Factory variants use the matching Aether sound families, with exactly
@@ -210,12 +229,13 @@ void factory(unsigned index){
  static const uint8_t variants[]={0,2,9,7,11,14};
  for(unsigned i=0;i<6;i++)if(index==variants[i]){index=18+i;break;}
 #endif
- if(index<10){if(!migrate(&draft,sounds+index))return;}
- else if(index<18)draft=aether[index-10];
- else if(index<24)draft=drift_bank[index-18];
- else return;
- publish();
+ if(index<10)return migrate(out,sounds+index);
+ else if(index<18)*out=aether[index-10];
+ else if(index<24)*out=drift_bank[index-18];
+ else return 0;
+ return 1;
 }
+void factory(unsigned index){if(factory_seed(&draft,index))publish();}
 void edit_gene(unsigned i,int v){
  if(i>=48)return;
  if(v<0)draft.locks[i>>3]^=1u<<(i&7);

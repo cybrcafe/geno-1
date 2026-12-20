@@ -71,7 +71,7 @@ const help=[
 'ENV or ALGORITHM changes envelope group. K1–K4 set the four values. SELECT moves focus.',
 'LFO or ALGORITHM changes modulation group. K1–K4 set the four values. SELECT moves focus.',
 'Hold SEL for arp settings. Hold ARP to arm or disarm. Hold keys to run. PLAY starts or stops explicit transport. K1–K4 set tempo, rate, gate and order. ALGORITHM jumps rate groups. ARP jumps Odd or Straight.',
-'Hold SEL to generate. Tap SEQ for Grid or Notes, hold to toggle. SEQ + K3 chooses a part, SEQ + K4 sets note length. SEQ + SELECT seeks during play.'
+'Hold SEL to generate. Tap SEQ for Grid or Notes, hold to toggle. SEQ + K3 chooses a part, SEQ + K4 sets note length. SEQ + PRESETS picks the part’s sound. SEQ + SELECT seeks during play.'
 ];
 function update(){
  const ptr=synth.paint(now()),f=read(1);
@@ -91,6 +91,8 @@ function update(){
   else if(read(24))h='ARP armed. Hold notes to play. Hold ARP to exit. '+h.split('. ').slice(0,2).join('. ')+'.';
   else if(read(4)&&v!==read(4))h=(read(4)===7?'ARP':'SEQ')+' is running. PLAY stops it. '+h.split('. ').slice(0,2).join('. ')+'.';
   $('parts').hidden=v!==8||!!read(26)||!!read(14);
+  const sound=read(45+read(40))-1, soundName=sound<0?"Follow Main":sound>=24&&sound<124?"F"+String(sound-23).padStart(2,"0"):"U"+String(sound<24?sound+1:sound-99).padStart(2,"0");
+  $("soundUp").textContent="Sound: "+soundName+" +";
   $('part').textContent='Part '+String.fromCharCode(65+read(40))+' ›';
   $('longer').textContent='Hold ×'+read(41)+' +';
   for(const b of $('examples').children)b.setAttribute('aria-pressed',String(!!read(28)&&read(39)===+b.dataset.form&&read(30)===+b.dataset.seed&&read(3)===+b.dataset.slot&&read(31)===+b.dataset.style));
@@ -138,7 +140,7 @@ clips.forEach((r,i)=>{
  Object.assign(b.dataset,{form:r[7],seed:r[2],slot:r[0]+23,style:r[1]});
  b.onclick=()=>{listen();$('notice').textContent=synth.example(now(),...r.slice(0,8))?'PLAY stops the preview. Your original sequence stays in place until Apply.':'Stop recording, transport or saving first.'}
 });
-for(let [id,t,k,d] of [['part','Part A ›',4,1],['shorter','Hold −',5,-1],['longer','Hold +',5,1],['seekBack','Seek ‹',0,-1],['seekNext','Seek ›',0,1]]){
+for(let [id,t,k,d] of [['part','Part A ›',4,1],['shorter','Hold −',5,-1],['longer','Hold +',5,1],['soundDown','Sound −',6,-1],['soundUp','Sound +',6,1],['seekBack','Seek ‹',0,-1],['seekNext','Seek ›',0,1]]){
  button('parts',id,t).onclick=()=>{listen();event(1,11);turn(k,d);event(2,11)};
 }
 function quiet(){for(let f of [...pressed.values()])f();synth.panic()}

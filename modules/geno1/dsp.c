@@ -26,7 +26,7 @@ typedef struct {
  float child[48],seconds,orbit,phase,drift_phase,lane;
  float rc[4],rs[4],re[4],im[4];
  float blend_now,fm_now,cut_now;
- unsigned sculpted,family,last_salt;float start_macro[2];
+ unsigned sculpted,family,last_salt,fixed;float start_macro[2];
 } Voice;
 static Voice voice[6];
 static float notes[128],wave[8][4*257],shape[1025],det[257];
@@ -80,7 +80,10 @@ INL const float *osc(float hz,float *morph){
 #include "motion.h"
 INL void event(Msg e,unsigned limit,const Garden *p){
  // A held arpeggio can outlive Plant. Discard its stale Keys branch on attack.
- if(p->seed.mode&&p->voice_seed!=p->seed.salt)e.b=p->seed.branch;
+ const PartSound *part=0;
+ if(e.b>=12&&e.b<18){part=&part_sounds[(e.b-12)>>1][(e.b-12)&1];e.b=0;}
+ const Seed *seed=part?&part->seed:&p->seed;
+ if(!part&&seed->mode&&p->voice_seed!=seed->salt)e.b=seed->branch;
  unsigned pick=0;
  if(!e.vel){for(int i=0;i<6;i++)if(voice[i].id==e.id)voice[i].gate=0;return;}
  unsigned best=~0u;
@@ -90,20 +93,23 @@ INL void event(Msg e,unsigned limit,const Garden *p){
   if(score<best){best=score;pick=i;}
  }
  Voice *v=voice+pick;
- int legato=(v->gate&&v->id==e.id&&p->seed.glide&&p->family==v->family);
+ unsigned family=part?seed->salt:p->family;
+ int legato=(v->gate&&v->id==e.id&&seed->glide&&family==v->family&&v->fixed==!!part);
+ v->fixed=!!part;
  v->id=e.id;v->key=e.key;v->b=e.b;v->age=++serial;v->gate=1;
  v->amp.stage=v->filter.stage=0;
  v->hz=last_pitch?last_pitch:notes[e.key];last_pitch=notes[e.key];
  v->gain=e.vel*(1.f/127.f);v->burst=1;v->rng=serial|1u;
- v->family=p->family;v->last_salt=p->seed.salt;
- v->sculpted=p->seed.motion||p->seed.model;
- if(v->sculpted){
+ v->family=family;v->last_salt=seed->salt;
+ v->sculpted=seed->motion||seed->model;
+ if(v->sculpted||part){
   // Explicit word loops avoid hidden flash memcpy calls inside the audio callback.
-  const Seed *s=&p->seed;
+  const Seed *s=seed;
   for(unsigned j=0;j<sizeof(Seed);j++)((uint8_t*)&v->start)[j]=((const uint8_t*)s)[j];
-  for(unsigned j=0;j<48;j++)v->child[j]=p->child[e.b][j];
-  v->start_macro[0]=p->macro[0];v->start_macro[1]=p->macro[1];
-  v->rng=(p->voice_seed+e.b*31337u+e.key*691u)|1u;
+  if(!part)for(unsigned j=0;j<48;j++)v->child[j]=p->child[e.b][j];
+  const float *macro=part?part->macro:p->macro;
+  v->start_macro[0]=macro[0];v->start_macro[1]=macro[1];
+  if(v->sculpted)v->rng=((part?part->voice_seed:p->voice_seed)+e.b*31337u+e.key*691u)|1u;
   v->drift_phase=(rnd(&v->rng)>>8)*(1.f/16777216.f);
   v->seconds=v->orbit=v->lane=0;
   if(!legato){
@@ -120,15 +126,15 @@ INL float tap(float *buf,unsigned at,float delay,unsigned mask){
 static float mix[256];
 static RT __attribute__((noinline)) void voice_block(Voice *v,const Garden *p,float grow,float glide,unsigned count,float motion){
  const Seed *s=&p->seed;
- int held_patch=v->sculpted&&(v->family!=p->family||v->start.motion!=s->motion||v->start.model!=s->model);
- if(held_patch){s=&v->start;grow=s->grow*.01f;glide=s->glide*.01f;}
+ int held_patch=v->fixed||(v->sculpted&&(v->family!=p->family||v->start.motion!=s->motion||v->start.model!=s->model));
+ if(held_patch){s=&v->start;grow=v->fixed?0.f:s->grow*.01f;glide=s->glide*.01f;}
  // Keep phase, envelope and live filtering running across Plant. Only move
  // the old branch reference after publication, on the audio thread.
  if(!held_patch&&v->family==p->family&&v->last_salt!=s->salt){
   v->b=s->branch;v->last_salt=s->salt;
  }
  const float *macro=held_patch?v->start_macro:p->macro;
- const float *a=s->g,*b=held_patch?v->child:p->child[v->b];float *g=v->g;
+ const float *a=s->g,*b=v->fixed?a:held_patch?v->child:p->child[v->b];float *g=v->g;
  float smooth=v->amp.y==0?1.f:.25f;
  for(int j=0;j<48;j++)g[j]=lerp(g[j],lerp(a[j],b[j],grow),smooth);
  float blend=g[2],index=g[3],cut=g[8],carrier=g[0];
@@ -137,7 +143,7 @@ static RT __attribute__((noinline)) void voice_block(Voice *v,const Garden *p,fl
  if(swept){
   float dt=(float)count/RATE;
   float fade=ease((v->seconds-.01f*s->lfodelay)/(.012f+.01f*s->lfofade));
-  if(!s->free_run){
+  if(v->fixed||!s->free_run){
    v->phase+=exp_time(g[23],.02f)*dt;
    if(v->phase>=1.f)v->phase-=1.f;
    motion=lerp(unit_sine(v->phase),v->phase<.5f?1.f:-1.f,g[24]);
@@ -149,6 +155,11 @@ static RT __attribute__((noinline)) void voice_block(Voice *v,const Garden *p,fl
   if(!locked(s,8))cut=route(cut,s->cut,q,.32f);
   if(!locked(s,0))carrier=route(carrier,s->wave,q,.78f);
  }else if(body){motion=0;v->seconds+=(float)count/RATE;}
+ else if(v->fixed){
+  v->phase+=exp_time(g[23],.02f)*((float)count/RATE);
+  if(v->phase>=1.f)v->phase-=1.f;
+  motion=lerp(unit_sine(v->phase),v->phase<.5f?1.f:-1.f,g[24]);
+ }
  float note=notes[v->key];
  v->hz=glide<=0?note:v->hz+(note-v->hz)*(.0058f/(.0058f+glide*glide*.38f));
  float ha=v->hz*(1.f+motion*g[26]*.018f);

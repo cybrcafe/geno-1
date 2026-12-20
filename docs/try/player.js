@@ -304,7 +304,7 @@ clips.forEach((r,i)=>{
     $("notice").textContent=synth.example(now(),...r.slice(0,8))?"Previewing "+r[8]+". Hold EDIT to apply or tap SEQ to leave.":"Stop playback, recording and Save before choosing a phrase.";
   };
 });
-for(const [id,text,k,d] of [["part","Part A ›",4,1],["shorter","Hold −",5,-1],["longer","Hold +",5,1],["seekBack","Seek ‹",0,-1],["seekNext","Seek ›",0,1]]){
+for(const [id,text,k,d] of [["part","Part A ›",4,1],["shorter","Hold −",5,-1],["longer","Hold +",5,1],["soundDown","Sound −",6,-1],["soundUp","Sound +",6,1],["seekBack","Seek ‹",0,-1],["seekNext","Seek ›",0,1]]){
   button("parts",id,text).onclick=()=>{
     if(read(2)!==8||read(26)||read(14))return;
     listen();send(1,11);send(3,k,d);send(2,11);
@@ -338,6 +338,8 @@ function update(){
   else if(read(4)&&read(4)!==page)h=(read(4)===7?"ARP":"SEQ")+" running. PLAY stops it. "+h;
   label("mode",mode);label("help",h);
   $("parts").hidden=page!==8||!!read(26)||!!read(14);
+  const sound=read(45+read(40))-1, soundName=sound<0?"Follow Main":sound>=24&&sound<124?"F"+String(sound-23).padStart(2,"0"):"U"+String(sound<24?sound+1:sound-99).padStart(2,"0");
+  $("soundUp").textContent="Sound: "+soundName+" +";
   label("part","Part "+String.fromCharCode(65+read(40))+" ›");label("longer","Hold ×"+read(41)+" +");
   const demo=read(28)?clips.findIndex(a=>a[7]===read(39)&&a[2]===read(30)&&a[0]+23===read(3)&&a[1]===read(31)&&a[3]===read(42)&&a[4]===read(43)&&a[5]===read(44)&&a[6]===read(32)):-1;
   if(demo!==oldDemo){

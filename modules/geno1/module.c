@@ -122,21 +122,44 @@ static void pick_section(int delta){
 }
 // SEL reads newest available. LFO explicitly reads the original primary
 // bank, or Aether if the slot never had a v1 record. Never migrate in place.
-static int recall(int slot,int old_only){
- if(is_factory(slot)){
-  if(old_only)return 0;
-  factory(slot-SLOTS);return 1;
- }
+static int read_slot(Seed *out,int slot,int old_only){
+ if(is_factory(slot))return !old_only&&factory_seed(out,slot-SLOTS);
  unsigned bit=1u<<user_id(slot);
  if(!old_only&&(occupied&bit)){
-  draft=slot<SLOTS?bank[slot]:more[slot-SLOTS-FACTORIES];draft.slot=slot;publish();return 1;
+  *out=slot<SLOTS?bank[slot]:more[slot-SLOTS-FACTORIES];out->slot=slot;return 1;
  }
  if(slot>=SLOTS)return 0;
- Seed imported;
  if((v2mask&bit)&&(!old_only||!(oldmask&bit))){
-  if(!migrate2(&imported,aether_bank+slot))return 0;
- }else if(!(oldmask&bit)||!migrate(&imported,legacy_bank+slot))return 0;
- draft=imported;draft.slot=slot;publish();return 2;
+  if(!migrate2(out,aether_bank+slot))return 0;
+ }else if(!(oldmask&bit)||!migrate(out,legacy_bank+slot))return 0;
+ out->slot=slot;return 2;
+}
+static int recall(int slot,int old_only){
+ Seed next;
+ int result=read_slot(&next,slot,old_only);
+ if(result){draft=next;publish();}
+ return result;
+}
+static void part_sound_turn(int delta){
+ unsigned previous=seq_sound[lane];
+ int slot=(int)(previous&255u)-1;
+ int i=slot<0?0:is_factory(slot)?1+slot-SLOTS:1+FACTORIES+user_id(slot);
+ int n=1+FACTORIES;
+ for(int u=0;u<USERS;u++)n+=playable(user_slot(u));
+ int count=(delta<0?-delta:delta)%n,dir=delta<0?-1:1;
+ if(!count)return;
+ while(count){
+  i=(i+TOTAL+1+dir)%(TOTAL+1);
+  slot=!i?-1:i<=FACTORIES?SLOTS+i-1:user_slot(i-FACTORIES-1);
+  if(slot<0||playable(slot))count--;
+ }
+ unsigned bank=(previous>>8)^1u;
+ if(slot>=0){
+  Seed next;
+  if(!read_slot(&next,slot,0))return;
+  part_sound_prepare(lane,bank,&next);
+ }
+ FENCE();seq_sound[lane]=(bank<<8)|(unsigned)(slot+1);
 }
 static void quick(int delta){
  // Keep the transport and mode, wrap factory 01..100 then occupied user slots.
@@ -276,9 +299,10 @@ static void ui(uint32_t ev,int32_t arg){
  // SEQ + encoder is a modifier. Consume its release even after many detents.
  if(view==SEQ_VIEW&&!generator_page&&!rhythm.recording&&kind==HB_EV_ENC&&
    (gesture==HB_BTN_SEQ||gesture==SEQ_MODIFIED)&&
-   (id==HB_ENC_KNOB4||id==HB_ENC_KNOB3||id==HB_ENC_SELECT)){
+   (id==HB_ENC_KNOB4||id==HB_ENC_KNOB3||id==HB_ENC_SELECT||id==HB_ENC_PRESETS)){
    gesture=SEQ_MODIFIED;notice=0;
-   if(id==HB_ENC_KNOB4&&!seq_len(lane,rhythm.cursor))tell("ADD A NOTE FIRST");
+   if(id==HB_ENC_PRESETS)part_sound_turn(clamp(arg,-4096,4096));
+   else if(id==HB_ENC_KNOB4&&!seq_len(lane,rhythm.cursor))tell("ADD A NOTE FIRST");
    else seq_shift(id,clamp(arg,-4096,4096));
    update++;return;
  }

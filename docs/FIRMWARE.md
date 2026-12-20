@@ -1,22 +1,22 @@
 [GENO-1](../README.md) / FM‑1 firmware · [Playing](PLAYING.md) · [Phrases and ARP](PHRASES.md)
 
-# Before installing v18
+# Before installing v19
 
 > [!WARNING]
-> This is an experimental, standalone firmware for the **M‑VAVE FM‑1 only**. Writing firmware can erase sounds or leave a device in update mode. Cyber Café tested v18 on a physical FM-1. The B36014 stock install and return used v18-pre2. A real interrupted-write recovery was not tested. If you depend on the instrument or cannot verify recovery, [try the offline instrument](https://github.com/cybrcafe/geno-1/blob/v18/index.html) and keep your current firmware.
+> This is an experimental, standalone firmware for the **M‑VAVE FM‑1 only**. Writing firmware can erase sounds or leave a device in update mode. Cyber Café tested v18 on a physical FM-1. The B36014 stock install and return used v18-pre2. A real interrupted-write recovery was not tested. If you depend on the instrument or cannot verify recovery, [try the offline instrument](https://cybrcafe.github.io/geno-1/try/) and keep your current firmware.
 
 The full package boots into GENO-1. You do not need to install fm1-dock first. It includes a Dock-derived host and loader. The instrument’s hardware bootloader is outside this project.
 
 ## Get the matching files
 
-Use the [v18 release](https://github.com/cybrcafe/geno-1/releases/tag/v18). The old v18-pre1 reports `FM-1_949`. This build reports `FM-1_94801`. An identity reply alone cannot verify a build or select a safe restore package.
+Use the [v19 release](https://github.com/cybrcafe/geno-1/releases/tag/v19). The old v18-pre1 reports `FM-1_949`. This build reports `FM-1_94801`. An identity reply alone cannot verify a build or select a safe restore package.
 
 | Download | Use |
 | --- | --- |
-| [GENO-1-v18.fwsc](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18.fwsc) | Full FM‑1 package, 611,118 bytes |
-| [GENO-1-v18-source.zip](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18-source.zip) | Corresponding release source, offline browser instrument and build instructions |
-| [GENO-1-v18.sha256](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18.sha256) | Compare the entry for the exact file you downloaded |
-| [NOTICES.txt](https://github.com/cybrcafe/geno-1/releases/download/v18/NOTICES.txt) | Credits and license terms |
+| [GENO-1-v19.fwsc](https://github.com/cybrcafe/geno-1/releases/download/v19/GENO-1-v19.fwsc) | Full FM‑1 package, 611,118 bytes |
+| [GENO-1-v19-source.zip](https://github.com/cybrcafe/geno-1/releases/download/v19/GENO-1-v19-source.zip) | Corresponding release source, offline browser instrument and build instructions |
+| [GENO-1-v19.sha256](https://github.com/cybrcafe/geno-1/releases/download/v19/GENO-1-v19.sha256) | Compare the entry for the exact file you downloaded |
+| [NOTICES.txt](https://github.com/cybrcafe/geno-1/releases/download/v19/NOTICES.txt) | Credits and license terms |
 
 **Firmware SHA-256**
 
@@ -28,9 +28,9 @@ Run the command for your system in the folder containing the download. Compare a
 
 | System | Command |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash .\GENO-1-v18.fwsc -Algorithm SHA256` |
-| macOS | `shasum -a 256 GENO-1-v18.fwsc` |
-| Linux | `sha256sum GENO-1-v18.fwsc` |
+| Windows PowerShell | `Get-FileHash .\GENO-1-v19.fwsc -Algorithm SHA256` |
+| macOS | `shasum -a 256 GENO-1-v19.fwsc` |
+| Linux | `sha256sum GENO-1-v19.fwsc` |
 
 ## Decide whether to proceed
 
@@ -53,7 +53,7 @@ For v18-pre2 the project tested the [upstream command-line installer](https://gi
 2. Check the detected instrument and state. If an earlier update is still active, follow its own recovery instructions first. For a normal install, place the verified file in that checkout’s root. The next command starts the installer and asks for confirmation before a normal write.
 
    ```sh
-   python3 tools/fm1_install.py GENO-1-v18.fwsc
+   python3 tools/fm1_install.py GENO-1-v19.fwsc
    ```
 
 3. Review the model and file. Cancel on any discrepancy. Respect refusals, including a wrong model, incompatible loader or add-on overlap. Keep the instrument connected through transfer, reboot and the installer’s final check.
@@ -68,7 +68,7 @@ For v18-pre2 the project tested the [upstream command-line installer](https://gi
 
 </details>
 
-**Emulated About page, 240 × 240.** On hardware, hold **HOME** alone for 1.5 seconds to open the host picker. Scroll with SELECT to **OPTIONS → ABOUT** and tap **SEL**. Look for host **0.9 (999d5fa+)** and **GENO-1 v18**. HOME backs out. Host and module version numbers are shared with earlier builds. Keep the package hash with your records.
+**Emulated About page, 240 × 240.** On hardware, hold **HOME** alone for 1.5 seconds to open the host picker. Scroll with SELECT to **OPTIONS → ABOUT** and tap **SEL**. Look for host **0.9 (999d5fa+)** and **GENO-1**. The embedded version label may still read v18 on v19. On v19, the SEQ screen has the **SEQ+PRESETS SOUND** hint. HOME backs out. Host and module version numbers are shared with earlier builds. Keep the package hash with your records.
 
 ## If startup or an update fails
 
@@ -91,7 +91,7 @@ M‑VAVE documents an original V15 return option in its [FM1 Workbench](https://
 
 ## Test coverage
 
-The updated v18 controls passed eight emulator scenarios. See [the v18 notes](../RELEASE.md). Cyber Café also tested v18 on a physical FM-1.
+The updated v18 controls passed eight emulator scenarios. See [the v18 notes](https://github.com/cybrcafe/geno-1/releases/tag/v18). Cyber Café also tested v18 on a physical FM-1.
 
 ### Earlier v18-pre2 testing
 

@@ -10,11 +10,11 @@ import re
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 html = (root / 'index.html').read_bytes()
-if sha256(html).hexdigest() != 'fc874275575592ff2dc5e169bfbc88db88baac01be4abadada40c660da35da82':
+if sha256(html).hexdigest() != 'ecb7dba9280f1648ce4940454e03d7af9b7a8d6229f40ba9fdd66e6530833039':
     raise ValueError('Expected the v18 controls index.html at the repository root')
 source = html.decode()
 encoded = re.search(r'atob\("([a-zA-Z0-9+/=]+)"\)', source)[1]
-assert sha256(base64.b64decode(encoded, validate=True)).hexdigest() == '54a959f01af4bfd95ebe4c3c761e9f2c7d919f4edba57052645a2a53a92ea63a'
+assert sha256(base64.b64decode(encoded, validate=True)).hexdigest() == '13437657e93715841d928bfe5e2b52848bda1ff9d2b952316b0e776020659379'
 clips = re.search(r'^const clips=(.+);$', source, re.M)[1]
 assert len(json.loads(clips)) == 10
 (here/'classic.html').write_bytes(html)

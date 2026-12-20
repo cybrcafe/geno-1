@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 PIN = '999d5fa1482644dd336a53b0327edabd1b63f027'
 ORIGIN = 'https://github.com/joakimeriksson/fm1-dock.git'
 cli = argparse.ArgumentParser(description=__doc__)
-cli.add_argument('--release','--prerelease',dest='prerelease',action='store_true',help='Reproduce the v18 release with its five-digit test identity. Never use this ID to identify an instrument automatically.')
+cli.add_argument('--release','--prerelease',dest='prerelease',action='store_true',help='Reproduce the v19 release with its five-digit test identity. Never use this ID to identify an instrument automatically.')
 package = cli.parse_args().prerelease
 out = ROOT / 'out' 
 out.mkdir(exist_ok=True)
@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory(prefix='geno1-') as work:
             raise SystemExit(f'Pinned platform source mismatch at {rel}')
     shutil.copytree(ROOT / 'modules' / 'geno1', d / 'modules' / 'geno1')
     args = ['bash', 'build.sh', '--board', 'fm1', '--only', '--modules', 'geno1,ble',
-            '--first', '--app-name', 'GENO-1', '--release', '0.9-prep', '--no-package']
+            '--first', '--app-name', 'GENO-1', '--release', '0.9-parts-test', '--no-package']
     if package:
         if not os.environ.get('AC79_SDK'):
             raise SystemExit('Set AC79_SDK to the pinned AC79 SDK root')
@@ -48,12 +48,12 @@ with tempfile.TemporaryDirectory(prefix='geno1-') as work:
         args = args[:-1]  # remove the no-package option for an explicit prerelease build
     subprocess.run(args, cwd=d, check=True)
     if package:
-        f = d / 'build/fm1-dock-0.9-prep.fwsc'
+        f = d / 'build/fm1-dock-0.9-parts-test.fwsc'
         digest = hashlib.sha256(f.read_bytes()).hexdigest()
-        if digest != 'eedb80cb3109b4a6b328451d7bdf7cfec00d4dd2d7177e2d41d51ba65d9cb3fe':
+        if digest != '65be9f12a5069053aeefd3fc896ce564eba1eeda81281c1287a56658066c62e5':
             raise SystemExit('Different output (do not redistribute as the release): ' + digest)
         print('Verified', digest)
-        shutil.copyfile(f, out / 'GENO-1-v18.fwsc')
+        shutil.copyfile(f, out / 'GENO-1-v19.fwsc')
         shutil.copyfile(ROOT / 'NOTICES.txt',out / 'NOTICES.txt')
     for name in ['fm1-dock_xip.bin', 'modules/geno1/module.syms', 'fm1-dock.syms']:
         src = d / 'build' / name

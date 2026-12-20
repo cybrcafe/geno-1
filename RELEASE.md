@@ -1,13 +1,9 @@
-# GENO-1 v18 · EDIT and SEL
+# GENO-1 v19 · Per-part sounds
 
-**SEL** opens Grow. Select a branch with ALGORITHM, turn K1 to grow it and tap SEL to plant. Hold SEL to undo. **EDIT** opens Genes. Tap SEL to lock the focused gene or EDIT to return to Grow.
+A, B and C can each use Follow Main, any of the 100 factory presets, or an occupied user seed. With REC off, hold SEQ and turn K3 to select the part, then hold SEQ and turn PRESETS to pick its sound. The browser also has Sound − / + buttons.
 
-PLAY, preset confirmation, phrase generation and ARP Shape retain their previous gestures. The synth, bank format, USB identity and loader are unchanged.
+Changing a part does not alter its notes, the other parts, the arp or the live keys. Already-held notes finish on their previous sound. All three share the main effects and six-voice limit. Assignments are temporary; SAVE still saves a sound, not a sequence.
 
-**Tested on a physical FM-1 by Cyber Café.** The updated controls passed eight FM‑1 emulator scenarios on simulated UC25HQ80 (B36014) and both browser test suites. Reference sound and transport hashes matched. The earlier v18-pre2 stock V15 installation and restoration test applies only to that earlier build.
+Verified with the FM-1 device emulator (B36014), both browser players and audio comparison tests. Follow Main reproduces the v18 reference audio. The user bank format is unchanged. See [the sequencer guide](docs/PHRASES.md) and [installation/recovery guide](docs/FIRMWARE.md).
 
-Read the [backup and recovery guide](https://github.com/cybrcafe/geno-1/blob/v18/docs/FIRMWARE.md) first. This is a full FM‑1 firmware package. The application still reports `FM-1_94801`. Verify the file by hash.
-
-Firmware SHA-256 for `GENO-1-v18.fwsc` is `eedb80cb3109b4a6b328451d7bdf7cfec00d4dd2d7177e2d41d51ba65d9cb3fe`.
-
-[Play in browser](https://cybrcafe.github.io/geno-1/try/) · [Cheat sheet](https://github.com/cybrcafe/geno-1/blob/v18/docs/CHEAT-SHEET.md) · [Corresponding source](https://github.com/cybrcafe/geno-1/tree/v18)
+Previous release notes: [v18](https://github.com/cybrcafe/geno-1/releases/tag/v18).
