@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/guide/geno-1.png" width="720" alt="GENO-1">
+  <img src="docs/guide/geno-1-banner.jpg" alt="The engraved GENO-1 wordmark floats above a stone pedestal with green spheres">
 </p>
 
 # GENO-1 · Cyber Café
