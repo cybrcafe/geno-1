@@ -4,7 +4,7 @@
   "kinds": [
     "synth"
   ],
-  "what": "Grow and shape patches with 48 genes, browse 100 factory sounds, or write 64-step phrases with harmonies and counter-melodies. Includes an arpeggiator, 28 user seed slots, and a CRT-style startup.",
+  "what": "GENO-1 is a Synplant-inspired genetic synth for the FM‑1. Grow 12 variations from a single sound, replant the one you can’t stop playing, then shape your new seed with 48 editable genes. Give it a pulse with the arpeggiator or write a 64-step phrase that answers itself.",
   "color": "#8CE65B",
   "sounds": "own: original synthesized presets and phrase patterns; no sampled recordings",
   "verify": "hub-820b11be",
