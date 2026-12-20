@@ -7,5 +7,6 @@
   "what": "Grow and shape patches with 48 genes, browse 100 factory sounds, or write 64-step phrases with harmonies and counter-melodies. Includes an arpeggiator, 28 user seed slots, and a CRT-style startup.",
   "color": "#8CE65B",
   "sounds": "own: original synthesized presets and phrase patterns; no sampled recordings",
-  "verify": "hub-820b11be"
+  "verify": "hub-820b11be",
+  "play": "https://cybrcafe.github.io/geno-1/try/"
 }
