@@ -215,36 +215,26 @@ function bindKnob(k){
     if(id===7&&(e.key==="Home"||e.key==="End")){turn(id,e.key==="Home"?-master:100-master);e.preventDefault();}
   };
 }
-// Keep 240 CSS pixels for the LCD on small portrait screens by moving
-// the lower controls as a group. Leave the pinned panel.js unchanged.
-const originalTall=PANEL.LAYOUTS.tall;
+// Keep the LCD at 240 CSS pixels on small portrait screens. Rebuild
+// only after the last touch or key is released, as in the wide layout.
 let lastSize=0,resizePending=false;
 function build(name){
-  const w=device.clientWidth;
-  const side=Math.min(536,Math.max(340,Math.round(256*600/w)));
+  const side=Math.min(500,Math.max(320,Math.round(240*600/device.clientWidth)));
   if(layout===name&&(name!=="tall"||lastSize===side))return;
   if(state.size){resizePending=true;return;}
-  if(name==="tall"){
-    const L=originalTall,move=side-340;
-    const below=([x,y,...rest])=>[x,y+move,...rest];
-    PANEL.LAYOUTS.tall={...L,h:L.h+move,screen:[(L.w-side)/2,104,side],
-      knobs:L.knobs.map((a,i)=>i<4?a:below(a)),trays:L.trays.map(below),
-      oct:L.oct.map(below),grid:below(L.grid),keybed:below(L.keybed)};
-    lastSize=side;
-  }
+  lastSize=side;
   layout=name;device.dataset.layout=name;
   for(const item of device.querySelectorAll(".hit"))item.remove();
-  const P=PANEL.draw(svg,name,{knobFont:"DotGothic16,Arial,sans-serif"}),L=P.L;
+  const P=PANEL.draw(svg,name,{side}),L=P.L;
   device.style.aspectRatio=L.w+"/"+L.h;
-  svg.insertAdjacentHTML("afterbegin",'<defs><linearGradient id="cap" x2="0" y2="100%"><stop stop-color="#404348"/><stop offset="1" stop-color="#2b2d31"/></linearGradient></defs>');
   function rect(el,x,y,w,h){
     Object.assign(el.style,{left:x/L.w*100+"%",top:y/L.h*100+"%",width:w/L.w*100+"%",height:h/L.h*100+"%"});
   }
   rect(canvas,...P.screen,P.screen[2]);
   function hit(c,cls){
-    const b=c.g.getBBox(),d=document.createElement("button");
+    const d=document.createElement("button");
     d.type="button";d.className="hit "+cls;d.setAttribute("aria-label",c.name);d.title=c.name;
-    rect(d,b.x,b.y,b.width,b.height);
+    rect(d,...c.target);
     d.oncontextmenu=e=>e.preventDefault();
     c.hit=d;device.append(d);
   }

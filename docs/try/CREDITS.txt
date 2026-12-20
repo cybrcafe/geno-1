@@ -1,5 +1,5 @@
 GENO-1 · Cyber Café · FM-1 browser panel
-Changed on 2026-12-20 · GPL-3.0-only · Distributed without warranty
+Changed on 2026-12-20 · Code GPL-3.0-only · Distributed without warranty
 
 Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments (Felucca)
 Copyright (C) 2026 illuminus5 (Skiff's changes and additions)
@@ -15,7 +15,9 @@ charlesvestal/fm1-x0x (GPL-3.0), a Felucca fork.
 https://github.com/charlesvestal/fm1-x0x
 https://github.com/hugelton/Felucca
 
-panel.js is the unchanged web/panel.js from that Skiff revision.
+panel.js is adapted from web/panel.js at that Skiff revision. Cyber Café
+retained the control names and layout conventions and replaced the drawn
+panel with registered live overlays on the Phosphor Garden II render.
 index.html, try.css and player.js adapt its web/emu/index.html panel drawing,
 responsive layout, control hit areas, drag and wheel behavior. Cyber Café
 changed the styling and controls and connected the panel to GENO-1 instead
@@ -30,8 +32,8 @@ The original printable ASCII subset from web/emu/fonts/DotGothic16-subset.woff
 is embedded byte for byte as a data URL in knobs.css. Its SIL Open Font
 License 1.1 is reproduced in OFL.txt from web/emu/fonts/OFL.txt.
 
-The synth and LCD use the GENO-1 v18 browser module.
-classic.html is an exact copy of this tree’s index.html. See NOTICES.txt
+The synth and LCD use the browser module shipped in GENO-1 v19.
+classic.html matches the repository-root index.html at v19. See NOTICES.txt
 for GENO-1, its original art, the Spleen and Inter glyphs and complete
 platform notices. The base release below predates the control swap. See this tree for current sources.
 https://github.com/cybrcafe/geno-1/tree/v18-pre2
@@ -42,3 +44,22 @@ https://github.com/cybrcafe/geno-1/tree/main/docs/try
 
 M-VAVE and FM-1 are trademarks of their respective owners.
 This independent project is unaffiliated with M-VAVE.
+
+Faceplate artwork (separate from the GPL code)
+
+faceplate.webp · Phosphor Garden II, rendered by Cyber Café in Blender.
+This front view uses the original GENO-1 wet membrane material. The LCD,
+indicator positions and live lights are supplied separately by the player.
+M-Vave FM-1 model by Zande Creates on GrabCAD, for non-commercial use.
+https://grabcad.com/library/m-vave-fm-1-1
+
+The following rendered materials are from BlenderKit (Royalty Free).
+Touched Plastic Smooth by Nobody
+https://www.blendkit.com/asset-gallery-detail/3e91acb7-38ac-4ce9-bd3b-a351b4e6a885/
+Black Rubber by 5555dnl_3d
+https://www.blendkit.com/asset-gallery-detail/2244c59b-7be4-4d9d-aa99-614b17adc777/
+Plastic Black by James Middleton
+https://www.blendkit.com/asset-gallery-detail/38212c18-7b82-43dc-b678-d00dc72f3411/
+
+Only the finished image is included. The original model and the material
+assets remain subject to their respective terms.

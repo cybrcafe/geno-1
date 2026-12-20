@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
-// The FM-1's panel drawn in SVG, shared by the browser emulator (web/emu), the Learn page (web/learn) and (2.7) the
-// editor's Screen tab: drawings of the same controls, WIDE after the unit's own layout, TALL for a phone held upright,
-// SIDE (the Screen tab's) with the screen large and the controls beside it. A classic script (it loads
-// from file:// too), as window.PANEL. Colours come from the page's CSS: --body --tray --part --edge --label, and the
-// classes face btn / face key / slit.
+// Copyright (C) 2026 Cyber Café
+// Adapted from Skiff on 2026-12-20. Live overlays for the Phosphor Garden II
+// render. See CREDITS.txt for separate art credits and terms.
 (function () {
   "use strict";
   const NS = "http://www.w3.org/2000/svg";
@@ -17,31 +15,6 @@
   const BLACK_AFTER = [0, 1, 2, 4, 5, 7, 8, 9, 11, 12, 14];      // the white key each black one follows
   const ROW1 = ["FX", "SEL", "ENV", "LFO", "EDIT", "GLO"], ROW2 = ["HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC"];
   const KNOBS = ["MASTER", "SELECT", "PRESETS", "ALGORITHM", "KNOB 1", "KNOB 2", "KNOB 3", "KNOB 4"];
-  const LAYOUTS = {
-    wide: {
-      w: 1000, h: 624, screen: [292, 44, 256],
-      knobs: [[105, 100, 24], [215, 100, 24], [105, 205, 24], [215, 205, 24], [610, 100, 22], [714, 100, 22], [818, 100, 22], [922, 100, 22]],
-      trays: [[50, 250, 220, 50], [568, 160, 400, 140]],
-      oct: [[60, 258, 90, 34], [170, 258, 90, 34]],
-      grid: [582, 174, 54, 48, 63, 62], keybed: [36, 332, 928, 256],
-    },
-    // (2.7) the editor's Screen tab: the screen as large as the drawing's height, the controls beside it
-    side: {
-      w: 1600, h: 900, screen: [24, 24, 852],
-      knobs: [[1492, 236, 34], [988, 236, 34], [1156, 236, 34], [1324, 236, 34], [988, 100, 34], [1156, 100, 34], [1324, 100, 34], [1492, 100, 34]],
-      trays: [[904, 300, 672, 176], [904, 492, 300, 66]],
-      oct: [[918, 502, 130, 46], [1062, 502, 130, 46]],
-      grid: [918, 314, 98, 66, 108, 82], keybed: [904, 574, 672, 302],
-    },
-    tall: {
-      w: 600, h: 1070, screen: [130, 104, 340],
-      knobs: [[66, 64, 24], [186, 64, 24], [414, 64, 24], [534, 64, 24], [90, 512, 26], [230, 512, 26], [370, 512, 26], [510, 512, 26]],
-      trays: [[14, 572, 572, 146], [150, 728, 300, 62]],
-      oct: [[164, 737, 128, 44], [308, 737, 128, 44]],
-      grid: [24, 582, 86, 60, 94, 70], keybed: [14, 800, 572, 256],
-    },
-  };
-  const SANS = "-apple-system, 'Helvetica Neue', Arial, sans-serif";
   const KEYNAMES = ["F", "F♯", "G", "G♯", "A", "A♯", "B", "C", "C♯", "D", "D♯", "E"];
   const keyName = (k) => KEYNAMES[k % 12] + (3 + Math.floor((k + 5) / 12));
 
@@ -51,64 +24,114 @@
     parent.appendChild(e);
     return e;
   }
-  function label(parent, x, y, s, size, font = SANS, ink = "var(--label)") {
-    const t = el("text", { x, y, "text-anchor": "middle", "font-family": font,
-                           "font-size": size, "font-weight": 600, fill: ink, "letter-spacing": ".04em" }, parent);
-    t.textContent = s;
-    return t;
-  }
 
-  /* draw layout `name` into svg (emptied first). Returns {L, screen: [x, y, size] (the 240 x 240 panel inside its
-   * bezel, in svg units), knobs: [{g, ind, x, y, name, role}], buttons: [{g, bit, name}], keys: [{g, name}] (index =
-   * semitone from F3)}. opts.knobFont: the face of the knobs' names */
+  // Measured on the 1000 × 624 orthographic plate. The 2× WebP contains
+  // no LCD content, pointers or live LEDs. Use the same source coordinates
+  // for the picture, overlays and HTML buttons (including the larger targets).
+  const LCD = [308, 84, 160];
+  const CENTRES = [
+    [123.72, 103.09], [219.16, 103.09], [123.72, 198.53], [219.16, 198.53],
+    [556, 103.09], [657.05, 103.09], [758.11, 103.09], [859.16, 103.09],
+  ];
+
   function draw(svg, name, opts = {}) {
-    const L = LAYOUTS[name], knobs = [], buttons = [], keys = [];
-    svg.innerHTML = "";
-    svg.setAttribute("viewBox", `0 0 ${L.w} ${L.h}`);
-    el("rect", { x: 4, y: 4, width: L.w - 8, height: L.h - 8, rx: 40, fill: "var(--body)" }, svg);
-    for (const [x, y, w, h] of L.trays) el("rect", { x, y, width: w, height: h, rx: 14, fill: "var(--tray)" }, svg);
-    const [sx, sy, ss] = L.screen;
-    el("rect", { x: sx, y: sy, width: ss, height: ss, rx: 18, fill: "#0b0b0c", class: "bezel" }, svg);
-    const inset = ss / 32;                                         // the 240 x 240 panel inside its bezel
-    KNOBS.forEach((n, i) => {
-      const [x, y, r] = L.knobs[i], g = el("g", { "data-ctrl": n.replace(" ", "") }, svg);
-      el("circle", { cx: x, cy: y, r: r + 5, fill: "var(--tray)" }, g);
-      el("circle", { cx: x, cy: y, r, fill: "var(--part)", stroke: "var(--edge)", "stroke-width": 2, class: "face knob" }, g);
-      const ind = n === "MASTER" ? el("line", { x1: x, y1: y - r + 5, x2: x, y2: y - r + 14, stroke: "var(--label)", "stroke-width": 3, "stroke-linecap": "round" }, g) : null;
-      label(g, x, y - r - 12, n, 16, opts.knobFont || SANS);
-      el("circle", { cx: x, cy: y, r: r + 12, fill: "transparent" }, g);
-      knobs.push({ g, ind, x, y, name: n, role: n === "MASTER" ? "master" : EN[n] });
-    });
-    const button = ([x, y, w, h], n, sub) => {
-      const g = el("g", { "data-ctrl": n }, svg);
-      el("rect", { x, y, width: w, height: h, rx: 8, fill: "var(--part)", stroke: "var(--edge)", "stroke-width": 1.5, class: "face btn" }, g);
-      const ink = n === "REC" ? "#ff453a" : undefined;
-      if (sub) { label(g, x + w / 2, y + h / 2 - 2, n, 10.8, SANS, ink); label(g, x + w / 2, y + h / 2 + 11, sub, 9.9); }
-      else label(g, x + w / 2, y + h / 2 + 4.5, n, 12.6, SANS, ink);
-      buttons.push({ g, bit: B[n], name: sub ? `${n} / ${sub}` : n });
-    };
-    button(L.oct[0], "OCT-");
-    button(L.oct[1], "OCT+");
-    const [gx, gy, gw, gh, dx, dy] = L.grid;
-    for (let i = 0; i < 6; i++) {
-      button([gx + i * dx, gy, gw, gh], ROW1[i]);
-      button([gx + i * dx, gy + dy, gw, gh], ROW2[i], ROW2[i] === "PLAY" ? "STOP" : "");
+    const knobs = [], buttons = [], keys = [];
+    svg.replaceChildren();
+    const defs = el("defs", {}, svg);
+    el("image", {id: "instrument", href: "faceplate.webp", width: 1000, height: 624}, defs);
+    let region = 0;
+    function crop(sx, sy, sw, sh, x, y, width, radius = 0) {
+      const z = width / sw, dx = x - sx * z, dy = y - sy * z;
+      const id = "region-" + region++;
+      const clip = el("clipPath", {id}, defs);
+      el("rect", {x, y, width, height: sh * z, rx: radius}, clip);
+      const layer = el("g", {"clip-path": "url(#" + id + ")"}, svg);
+      el("use", {href: "#instrument", transform: "matrix(" + [z, 0, 0, z, dx, dy].join(" ") + ")"}, layer);
+      return {z, point: (u, v) => [u * z + dx, v * z + dy]};
     }
-    const [x0, y0, w, h] = L.keybed;
-    el("rect", { x: x0, y: y0, width: w, height: h, rx: 18, fill: "var(--tray)" }, svg);
-    // the keys: two rows of the same black keys, each with a slit down its middle that lights
-    const pitch = (w - 24) / 16, kw = pitch * 0.78, kh = h * 0.425, sw = Math.max(3, kw * 0.14);
-    const key = (cx, cy, k) => {
-      const g = el("g", { "data-ctrl": "KEY" + k }, svg), y = cy - kh / 2;
-      el("rect", { x: cx - kw / 2, y, width: kw, height: kh, rx: kw / 2, class: "face key" }, g);
-      el("rect", { x: cx - sw / 2, y: y + kw * 0.4, width: sw, height: kh - kw * 0.8, rx: sw / 2, class: "slit" }, g);
-      el("rect", { x: cx - pitch / 2, y: cy - h * 0.24, width: pitch, height: h * 0.48, fill: "transparent" }, g);   // its target
-      keys[k] = { g, name: keyName(k) };
+
+    let L, screen, master, preset, params, modes, octave, bed;
+    if (name === "wide") {
+      L = {w: 1000, h: 624};
+      screen = LCD;
+      master = preset = params = modes = octave = bed = crop(0, 0, 1000, 624, 0, 0, 1000);
+    } else {
+      // Reframe the *same* controls in two rows on small screens and
+      // beside the enlarged display. Keep the keybed intact in both.
+      const tall = name === "tall", w = tall ? 600 : 1000;
+      const side = tall ? opts.side : 480, scale = side / LCD[2];
+      const frame = tall ? Math.min(600, side + 56 * scale) : 564;
+      const span = frame / scale, inset = (span - LCD[2]) / 2;
+      // Keep the entire GENO / 1 inscription below the screen, even
+      // when a narrow viewport trims the sides of the bezel.
+      const height = 11 + LCD[2] + 24;
+      const bezel = crop(LCD[0] - inset, LCD[1] - 11, span, height,
+        tall ? (w - frame) / 2 : 0, 0, frame, 24);
+      screen = [...bezel.point(LCD[0], LCD[1]), side];
+      const s = tall ? 1 : 0.71, left = w - 600 * s, top = tall ? height * scale + 8 : 0;
+      const strip = (sx, sy, sw, sh, x, y, width) =>
+        crop(sx, sy, sw, sh, left + x * s, top + y * s, width * s, 16 * s);
+      master = strip(76, 65, 191, 84, 0, 0, 297);
+      preset = strip(76, 160, 191, 84, 303, 0, 297);
+      params = strip(505, 65, 405, 84, 0, 137, 600);
+      modes = strip(512, 153, 392, 154, 0, 268, 600);
+      octave = strip(94, 245, 156, 50, 162, 510, 276);
+      bed = strip(48, 308, 904, 316, 0, 605, 600);
+      L = {w, h: Math.ceil(Math.max(height * scale, top + 815 * s))};
+    }
+    svg.setAttribute("viewBox", "0 0 " + L.w + " " + L.h);
+
+    function control(part, n, cx, cy, w, h) {
+      const [x, y] = part.point(cx, cy), z = part.z;
+      const g = el("g", {"data-ctrl": n.replace(" ", "")}, svg);
+      const box = (width, height) => [x - width*z/2, y - height*z/2, width*z, height*z];
+      return {g, x, y, z, name: n, target: box(w, h)};
+    }
+
+    KNOBS.forEach((n, i) => {
+      const part = i < 2 ? master : i < 4 ? preset : params;
+      const k = control(part, n, ...CENTRES[i], 86, 80), {g, x, y, z} = k;
+      el("circle", {cx: x, cy: y, r: 21 * z, class: "ring"}, g);
+      k.ind = el("line", {x1: x, y1: y - 13.5*z, x2: x, y2: y - 7*z,
+        "stroke-width": 2.35*z, "stroke-linecap": "round", class: "pointer"}, g);
+      k.role = n === "MASTER" ? "master" : EN[n];
+      knobs.push(k);
+    });
+
+    function light(c, width, height, radius, sw, sh, offset) {
+      const {g, x, y, z} = c;
+      const mark = (w, h, r, dy, cls) => el("rect", {
+        x: x - w*z/2, y: y + (dy - h/2)*z, width: w*z, height: h*z, rx: r*z, class: cls
+      }, g);
+      mark(width, height, radius, 0, "ring");
+      mark(sw, sh, sw/2, offset, "slit");
+    }
+
+    function button(n, x, y, oct = false) {
+      const b = control(oct ? octave : modes, n, x, y, oct ? 68 : 56, oct ? 48 : 56);
+      b.bit = B[n];
+      if (n === "PLAY") b.name = "PLAY / STOP";
+      light(b, oct ? 54 : 45, oct ? 29 : 45, 6, 9.43, 1.91, 6.80);
+      buttons.push(b);
+    }
+    button("OCT-", 137.19, 269.82, true);
+    button("OCT+", 206.81, 269.82, true);
+    for (let i = 0; i < 6; i++) {
+      const x = 568.04 + 56.14 * i;
+      button(ROW1[i], x, 200.51);
+      button(ROW2[i], x, 256.65);
+    }
+
+    const key = (n, offset, y) => {
+      const k = control(bed, "KEY" + n, 120.35 + 50.5263 * offset, y, 50.52, 84);
+      k.name = keyName(n);
+      light(k, 40, 80, 20, 6.74, 46.03, 0);
+      keys[n] = k;
     };
-    WHITE.forEach((k, i) => key(x0 + 12 + (i + 0.5) * pitch, y0 + h * 0.75, k));
-    BLACK_AFTER.forEach((a, j) => key(x0 + 12 + (a + 1) * pitch, y0 + h * 0.25, BLACK[j]));
-    return { L, screen: [sx + inset, sy + inset, ss - 2 * inset], knobs, buttons, keys };
+    WHITE.forEach((n, i) => key(n, i, 465.19));
+    BLACK_AFTER.forEach((a, j) => key(BLACK[j], a + 0.5, 380.98));
+    return {L, screen, knobs, buttons, keys};
   }
 
-  window.PANEL = { B, EN, PLAY_GREEN: 14, WHITE, BLACK, BLACK_AFTER, ROW1, ROW2, KNOBS, LAYOUTS, keyName, draw };
+  window.PANEL = {B, EN, PLAY_GREEN: 14, WHITE, BLACK, BLACK_AFTER, ROW1, ROW2, KNOBS, keyName, draw};
 })();

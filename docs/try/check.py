@@ -45,8 +45,16 @@ with sync_playwright() as p:
   pg.locator('#b'+str(i)).hover()
   if down:pg.mouse.down()
   else:pg.mouse.up()
- assert pg.locator('canvas').count()==1 and pg.evaluate("canvas.width===240&&canvas.height===240&&canvas.clientWidth===240")
- assert pg.evaluate("document.fonts.check('16px DotGothic16')")
+ assert pg.locator('canvas').count()==1 and pg.evaluate("canvas.width===240&&canvas.height===240&&canvas.clientWidth===160&&canvas.clientHeight===160")
+ assert pg.evaluate('''async()=>{
+  const image=new Image();
+  image.src=document.getElementById("instrument").getAttribute("href");
+  await image.decode();
+  await document.fonts.load("16px DotGothic16");
+  const pos=canvas.getBoundingClientRect(),panel=device.getBoundingClientRect();
+  return image.naturalWidth===2000 && image.naturalHeight===1248 &&
+         pos.x-panel.x===308 && pos.y-panel.y===84 && document.fonts.check("16px DotGothic16");
+ }''')
  assert pg.evaluate("""async()=>{
   const data=await fetch('classic.html').then(r=>r.text());
   const old=data.match(/atob\\("([^"]+)"\\)/)[1];
@@ -128,7 +136,8 @@ with sync_playwright() as p:
  pg.keyboard.press('0');assert chk(2)==8
  pg.keyboard.press('Escape');assert chk(2)==0
  pg.locator('#n2').hover();pg.mouse.wheel(0,-110);wait('read(12)===1')
- pg.mouse.down();pg.mouse.move(570,71,steps=8);pg.mouse.up();assert chk(12)>5
+ box=pg.locator('#n2').bounding_box()
+ pg.mouse.down();pg.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2-48,steps=8);pg.mouse.up();assert chk(12)>5
  pg.locator('#n7').focus();pg.keyboard.press('ArrowLeft');assert pg.evaluate('master===69')
  tap(8);click('size');assert pg.evaluate("layout==='side'&&canvas.clientWidth>=480")
  click('size');assert pg.evaluate("layout==='wide'&&read(12)>5")
