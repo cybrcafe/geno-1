@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GENO-1 · Cyber Café</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0d0c;color:#f4f5e9;font:14px/1.45 system-ui,sans-serif}main{width:min(676px,96%);margin:clamp(12px,5vh,70px) auto 28px}header,footer,.pair{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:0 0 16px}h1{line-height:1;letter-spacing:-.06em;font-size:27px;margin:0}small,label,button,output{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.06em}small,label,footer{color:#a7ada2}output{color:#cbfa77;font-size:10px;text-align:right}
+section{padding:18px;border:1px solid #383b34;background:#181a18;border-radius:18px;display:grid;gap:14px}
+#stage{display:grid;grid-template-columns:1fr 240px 1fr;gap:16px;align-items:stretch}
+canvas{width:240px;height:240px;background:black;display:block;outline:1px solid #080908;box-shadow:0 0 0 4px #10120e;border-radius:3px;image-rendering:pixelated}
+#nav,#modes{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+#nav{grid-template-columns:1fr;align-content:space-between}button{color:#ebeee4;cursor:pointer;background:#272a26;border:1px solid #42463e;border-radius:7px;padding:6px;touch-action:none;user-select:none;-webkit-user-select:none;min-height:34px}
+button:hover{border-color:#b2bd9d}button:focus-visible{outline:2px solid #c2ea7b;outline-offset:1px}
+button[aria-pressed=true]{color:#d5ff89;border-color:#96aa63;background:#343e22}
+#keys button.down{outline:1px solid #96aa63;outline-offset:-3px}
+#keys button[data-led="1"]{background:#cef57c;color:#181f0d}
+#keys button[data-led="2"]{box-shadow:inset 0 -10px #90a962}
+button[aria-pressed=true][data-led="2"]{color:#b9cc9d;border-color:#54614a;background:#242b1f}
+button:not([id^="k"]):active,button.down:not([id^="k"]){background:#d2f784!important;color:#121709!important}
+#knobs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.encoder{background:#101210;border-radius:9px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:5px;touch-action:none;user-select:none}
+.encoder label{text-align:center;grid-column:span 2;cursor:ns-resize}
+.encoder button{font-size:16px;padding:0}
+#knobs .encoder{grid-template-columns:minmax(32px,1fr) auto minmax(32px,1fr);align-items:center}#knobs label{grid-column:auto;grid-row:1;grid-column:2}
+#n6 label{color:#cafa7a}#keys{height:110px;position:relative;margin-top:2px}
+#keys button{position:absolute;top:0;color:#626458;background:#e6e7d9;border-radius:3px 3px 6px 6px;border:1px solid #111410;display:flex;align-items:end;justify-content:center;height:100%;padding:0 0 6px}
+#keys .sharp{background:#20211e;color:#c7cbbe;z-index:1;height:61%}#help{min-height:42px;color:#e3e9d7;font-size:13px;margin:0;display:flex;align-items:center}
+footer{font-size:12px;margin:14px 3px}#hush{font-size:10px;min-height:26px;color:#c9d1bc;background:transparent;padding:4px 12px}
+@media(max-width:620px){main{width:min(430px,98%)}section{padding:12px;gap:12px}#stage{grid-template-columns:1fr;justify-items:center;gap:12px}canvas{grid-row:1}#nav,#modes{width:100%}#nav{grid-template-columns:repeat(3,1fr)}#modes{grid-template-columns:repeat(6,1fr)}#modes button{padding:1px;font-size:10px}#knobs{gap:5px}#knobs .encoder{grid-template-columns:1fr 1fr;padding:4px}#knobs label{grid-column:span 2}#keys{height:84px}#keys button{font-size:9px}#help{min-height:55px}header{margin:8px}h1{font-size:22px}}
+#examples,#parts{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+#examples button,#parts button{font-size:11px;min-height:30px;padding:6px 9px;flex:auto;font-weight:500}
+#examples button[aria-pressed=true]{color:#151a0d;background:#cdff47}
+#parts[hidden]{display:none}
+#notice{font-size:12px;color:#cdff47}
+</style></head>
+<body><main><header><div><h1>GENO-1</h1><small>CYBER CAFÉ · FM-1 / 18 · PREVIEW</small></div><output id="status">PLAY A KEY TO LISTEN</output></header>
+<section aria-label="Synth">
+<div id="stage"><div id="nav"></div><canvas width="240" height="240" aria-label="GENO-1 LCD"></canvas><div id="modes"></div></div>
+<div id="knobs"></div>
+<p id="help"></p><div id="parts" hidden></div><div id="keys" aria-label="Keyboard"></div>
+<div class="pair"><div id="oct" class="pair"></div><small>SHIFT × 5 &nbsp;·&nbsp; DRAG OR SCROLL</small><button id="hush">PANIC</button></div>
+</section><section style="margin-top:12px;padding:12px 16px"><small>HEAR A PHRASE · PREVIEW ONLY</small><div id="examples"></div><div id="notice" aria-live="polite"></div></section><footer><span>Offline preview · SAVE lasts until reload. Use the ± buttons or drag a label vertically. Use ← → for presets.</span></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),lcd=ctx.createImageData(240,240);
+const moduleBytes=Uint8Array.from(atob("WASMBYTES"),v=>v.charCodeAt(0));
+const synth=new WebAssembly.Instance(new WebAssembly.Module(moduleBytes)).exports;
+const read=synth.check,t0=performance.now(),now=()=>Math.floor(performance.now()-t0);
+let ac,node,peak=0,seen=-1,lastVoices=0,lastHelp='',maxSignal=0;
+synth.boot();
+function listen(){
+ if(!ac){
+  ac=new AudioContext({sampleRate:44100});node=ac.createScriptProcessor(1024,0,2);
+  node.onaudioprocess=({outputBuffer:o})=>{
+   let l=o.getChannelData(0),r=o.getChannelData(1),p=0;
+   for(let i=0;i<o.length;i+=256){
+    let a=new Int32Array(synth.memory.buffer,synth.samples(),512);
+    for(let j=0;j<256;j++){let x=a[j*2]/32768,y=a[2*j+1]/32768;l[i+j]=x;r[i+j]=y;p=Math.max(p,Math.abs(x),Math.abs(y))}
+   }
+   peak=p;maxSignal=Math.max(p,maxSignal)
+  };node.connect(ac.destination)
+ }
+ if(ac.state!=='running')ac.resume()
+}
+const event=(kind,id,v=0)=>synth.ev(now(),kind,id,v);
+const names=['OCT−','OCT+','FX','SEL','ENV','LFO','EDIT','GLO','HOME','SAVE','ARP','SEQ','PLAY','REC'];
+const help=[
+'PRESETS changes sound. K1–K4 adjust Grow, Mutate, Space and Voices. PLAY swaps Keys and Bulb. Hold PLAY to reseed.',
+'ALGORITHM picks a branch. SELECT adjusts glide. Tap EDIT to plant at the current Grow value. Hold EDIT to undo.',
+'ALGORITHM moves through 12 gene groups. K1–K4 adjust four genes. SELECT focuses one. Tap SEL to lock or unlock it.',
+'ALGORITHM moves between FX groups. K1–K4 adjust the four values. SEL opens the full gene editor.',
+'ALGORITHM scrolls All, User and seven families. SELECT browses. Hold PLAY to hear a patch. SEL loads it. GLO returns without loading.',
+'ENV or ALGORITHM changes envelope group. K1–K4 set the four values. SELECT moves focus.',
+'LFO or ALGORITHM changes modulation group. K1–K4 set the four values. SELECT moves focus.',
+'Hold SEL for arp settings. Hold ARP to arm or disarm. Hold keys to run. PLAY starts or stops explicit transport. K1–K4 set tempo, rate, gate and order. ALGORITHM jumps rate groups. ARP jumps Odd or Straight.',
+'Hold SEL to generate. Tap SEQ for Grid or Notes, hold to toggle. SEQ + K3 chooses a part, SEQ + K4 sets note length. SEQ + SELECT seeks during play.'
+];
+function update(){
+ const ptr=synth.paint(now()),f=read(1);
+ for(let i=0;i<41;i++){
+  const b=$(i<14?'b'+i:'k'+(i-14)),v=String(synth.led(i));
+  if(b&&b.dataset.led!==v){b.dataset.led=v;if(i<14)b.setAttribute('aria-pressed',v==='0'?'false':'true')}
+ }
+ if(seen!==f){
+  const d=lcd.data,src=new Uint8Array(synth.memory.buffer,ptr,115200);
+  for(let i=0,j=0;i<115200;i+=2,j+=4){let v=src[i]*256+src[i+1];d[j]=(v>>11)*255/31;d[j+1]=((v>>5)&63)*255/63;d[j+2]=(v&31)*255/31;d[j+3]=255}
+  ctx.putImageData(lcd,0,0);seen=f;
+  names.forEach((_,i)=>$('b'+i).setAttribute('aria-pressed',Boolean(read(0)&(1<<i))));
+  let v=read(2),h=read(16)?'SELECT chooses the destination. SAVE writes. Occupied slots need another SAVE. GLO cancels. Browser saves last until reload.':read(14)?'Press a key to write and advance. Tap SEQ for a rest. Hold SEQ to switch views. REC ends recording.':help[v];
+  if(read(26))h='Tap EDIT to change the arrangement. SELECT chooses a seed, ALGORITHM a style. K1–K4 set root, scale, length and rests. PLAY auditions. Hold EDIT to apply, SEL undoes and SEQ returns.';
+  if(read(26)&&read(39)===4)h=(read(32)<=16?'CALL ONLY · set at least 17 steps for an answer. ':'REPLY · B enters on step 17. ')+h;
+  else if(read(27))h='ALGORITHM or K4 selects pattern. Try Pin Rush. SELECT changes seed. K1–K3 set pin, range and chords. Hold ARP to arm, tap SEL to go back.';
+  else if(read(24))h='ARP armed. Hold notes to play. Hold ARP to exit. '+h.split('. ').slice(0,2).join('. ')+'.';
+  else if(read(4)&&v!==read(4))h=(read(4)===7?'ARP':'SEQ')+' is running. PLAY stops it. '+h.split('. ').slice(0,2).join('. ')+'.';
+  $('parts').hidden=v!==8||!!read(26)||!!read(14);
+  $('part').textContent='Part '+String.fromCharCode(65+read(40))+' ›';
+  $('longer').textContent='Hold ×'+read(41)+' +';
+  for(const b of $('examples').children)b.setAttribute('aria-pressed',String(!!read(28)&&read(39)===+b.dataset.form&&read(30)===+b.dataset.seed&&read(3)===+b.dataset.slot&&read(31)===+b.dataset.style));
+  if(h!==lastHelp){$('help').textContent=h;lastHelp=h}
+ }
+ if(ac){const msg=ac.state==='running'?'44.1 KHZ  ·  '+(read(8).toString(2).split('1').length-1)+' VOICES':'TAP TO RESUME';if($('status').textContent!==msg)$('status').textContent=msg}
+ requestAnimationFrame(update)
+}
+function button(parent,id,txt){let b=document.createElement('button');b.id=id;b.textContent=txt;$(parent).append(b);return b}
+const pressed=new Map();
+function wire(b,kind,id){
+ function on(){if(pressed.has(b))return;listen();pressed.set(b,()=>off());b.classList.add('down');event(kind,id,kind===4?105:0)}
+ function off(){if(!pressed.delete(b))return;b.classList.remove('down');event(kind+1,id)}
+ b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);on()};b.onlostpointercapture=b.onpointerup=b.onpointercancel=off;
+ b.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)on()}};
+ b.onkeyup=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();off()}};
+ b.onblur=off;b.doDown=on;b.doUp=off;
+}
+for(const i of [8,7,6,3,4,5,2,10,11,9,12,13,0,1])wire(button(i<2?'oct':'modes','b'+i,names[i]),1,i);
+function turn(i,d){listen();event(3,i,d)}
+for(const i of [6,0,1,2,3,4,5]){
+ let n=document.createElement('div'),id='n'+i,nm=['SELECT','ALGORITHM','K1','K2','K3','K4','PRESETS'][i];
+ n.className='encoder';n.id=id;$(i>1&&i<6?'knobs':'nav').append(n);
+ let l=document.createElement('label');l.textContent=nm;n.append(l);
+ for(const d of [-1,1]){let b=button(id,id+(d>0?'p':'m'),d>0?'+':'−');b.setAttribute('aria-label',nm+(d>0?' up':' down'));b.onclick=e=>turn(i,d*(e.shiftKey?5:1))}
+ n.addEventListener('wheel',e=>{e.preventDefault();turn(i,Math.sign(-e.deltaY)*(e.shiftKey?5:1))},{passive:false});
+ let origin;l.onpointerdown=e=>{l.setPointerCapture(e.pointerId);origin=e.clientY};l.onpointermove=e=>{if(!l.hasPointerCapture(e.pointerId))return;let d=Math.trunc((origin-e.clientY)/6);if(d){origin-=6*d;turn(i,d*(e.shiftKey?5:1))}}
+}
+const letters='AWSEDRFGYHUJKILO;P'.split(''),pitch=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+for(let i=0,k=0;i<27;i++){
+ let m=i+53,n=pitch[m%12],black=n.length===2,b=button('keys','k'+i,letters[i]||'');
+ b.setAttribute('aria-label',n+(Math.floor(m/12)-1));b.style.width=(black?.65:1)*100/16+'%';b.style.left=(k-(black?.325:0))*100/16+'%';
+ if(black)b.className='sharp';else k++;wire(b,4,i)
+}
+function key(e,down){
+ if(e.metaKey||e.altKey||e.ctrlKey)return;
+ let i=letters.indexOf(e.key.toUpperCase()),b=i>=0?$('k'+i):e.key==='Escape'?$('b8'):null;
+ if(b){e.preventDefault();if(!e.repeat)b[down?'doDown':'doUp']()}
+ if(down&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(6,e.key==='ArrowRight'?1:-1)}
+}
+window.onkeydown=e=>key(e,true);window.onkeyup=e=>key(e,false);
+const clips=[[75,2,1,50,0,0,32,0,"Pluck · Legacy 01"],[75,2,33,50,1,0,32,2,"Pluck · Counter"],[67,1,53,57,0,0,32,4,"Lead · Reply"],[50,3,36,53,0,1,32,3,"Keys · Harmony"],[24,0,7,38,3,0,32,1,"Bass · Solo"],[45,4,18,50,0,3,32,6,"Drift · Orbit"],[81,2,19,50,0,1,32,5,"Pluck · Canon"],[59,3,113,55,1,0,64,6,"Keys · Orbit"],[67,1,84,57,4,2,32,2,"Lead · Counter"],[41,4,91,53,1,3,32,3,"Drift · Harmony"]];
+clips.forEach((r,i)=>{
+ let b=button('examples','demo'+i,r[8]);
+ Object.assign(b.dataset,{form:r[7],seed:r[2],slot:r[0]+23,style:r[1]});
+ b.onclick=()=>{listen();$('notice').textContent=synth.example(now(),...r.slice(0,8))?'PLAY stops the preview. Your original sequence stays in place until Apply.':'Stop recording, transport or saving first.'}
+});
+for(let [id,t,k,d] of [['part','Part A ›',4,1],['shorter','Hold −',5,-1],['longer','Hold +',5,1],['seekBack','Seek ‹',0,-1],['seekNext','Seek ›',0,1]]){
+ button('parts',id,t).onclick=()=>{listen();event(1,11);turn(k,d);event(2,11)};
+}
+function quiet(){for(let f of [...pressed.values()])f();synth.panic()}
+$('hush').onclick=quiet;window.onblur=quiet;window.oncontextmenu=e=>e.preventDefault();update();
+</script></body></html>

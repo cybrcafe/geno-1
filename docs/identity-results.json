@@ -1,0 +1,482 @@
+{
+  "identity": "FM-1_94801",
+  "sha256": "8a7c3a8b5eec13e14d21ab8fa14f3d366920e4f5f15f1ee75b60e13c3fde86fd",
+  "max_ticks": [
+    59488,
+    "six3"
+  ],
+  "cases": [
+    {
+      "case": "about",
+      "ticks": 10712,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": false,
+      "audio_equal": null
+    },
+    {
+      "case": "arm",
+      "ticks": 10616,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "arp",
+      "ticks": 57709,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "arpLift",
+      "ticks": 18567,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "bleOn",
+      "ticks": 10713,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "boot17",
+      "ticks": 10709,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "cold",
+      "ticks": 10645,
+      "writes": 0,
+      "ids": [
+        "FM-1_94801"
+      ],
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "counter15",
+      "ticks": 42075,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "distant",
+      "ticks": 26451,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "duet15",
+      "ticks": 26654,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "dust17",
+      "ticks": 18548,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "generate",
+      "ticks": 10675,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "grid",
+      "ticks": 42055,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "introKey",
+      "ticks": 18395,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "keys",
+      "ticks": 57782,
+      "writes": 0,
+      "ids": [
+        "FM-1_94801"
+      ],
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "knob17",
+      "ticks": 10662,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "liveApply",
+      "ticks": 41954,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "loaded100",
+      "ticks": 18472,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "logo17",
+      "ticks": 10710,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "manual",
+      "ticks": 26328,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "manual15",
+      "ticks": 10576,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "max15",
+      "ticks": 58892,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "mode17",
+      "ticks": 10650,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "octshift",
+      "ticks": 34421,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "open17",
+      "ticks": 18614,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "pin",
+      "ticks": 34272,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "plant",
+      "ticks": 58657,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "post",
+      "ticks": 57782,
+      "writes": 0,
+      "ids": [
+        "FM-1_94801"
+      ],
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "postresume15",
+      "ticks": 57782,
+      "writes": 0,
+      "ids": [
+        "FM-1_94801"
+      ],
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "quick",
+      "ticks": 10611,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "rescue",
+      "ticks": null,
+      "writes": 0,
+      "ids": [
+        "FM-1_000"
+      ],
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "resp16",
+      "ticks": 26341,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "resp32",
+      "ticks": 26341,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "resp48",
+      "ticks": 26341,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "resp64",
+      "ticks": 26383,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "safe",
+      "ticks": 1107,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "seek15",
+      "ticks": 26654,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "seq",
+      "ticks": 26366,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "seqHit",
+      "ticks": 18416,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "seqLift",
+      "ticks": 18425,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "six0",
+      "ticks": 59162,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "six1",
+      "ticks": 59083,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "six2",
+      "ticks": 59452,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "six3",
+      "ticks": 59488,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "six4",
+      "ticks": 59466,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "six5",
+      "ticks": 59237,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "six6",
+      "ticks": 59348,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "six7",
+      "ticks": 59334,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "six8",
+      "ticks": 59283,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "six9",
+      "ticks": 59428,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "stop15",
+      "ticks": 26654,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "stress14",
+      "ticks": 58099,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "undoApply",
+      "ticks": 41954,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "upgrade",
+      "ticks": 10710,
+      "writes": 5,
+      "ids": [
+        "FM-1_94801"
+      ],
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "upreboot",
+      "ticks": 10638,
+      "writes": 0,
+      "ids": [
+        "FM-1_94801"
+      ],
+      "lcd_same": true,
+      "audio_equal": null
+    },
+    {
+      "case": "usbstart",
+      "ticks": 18643,
+      "writes": 0,
+      "ids": [
+        "FM-1_94801"
+      ],
+      "lcd_same": true,
+      "audio_equal": true
+    },
+    {
+      "case": "warm",
+      "ticks": 10709,
+      "writes": 0,
+      "ids": null,
+      "lcd_same": true,
+      "audio_equal": true
+    }
+  ]
+}

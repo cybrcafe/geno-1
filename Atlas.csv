@@ -1,0 +1,101 @@
+ID,Section,Sound,Contour / movement / modulation / space
+F01,Keys,Glass Wake,Original
+F02,Pads,Velvet Orbit,Original
+F03,Leads,Vesper Reed,Original
+F04,FX,Oort Larva,Original
+F05,Leads,Solar Thread,Original
+F06,Leads,Honeywire,Original
+F07,Pads,Veil Choir,Original
+F08,Keys,Ice Bell,Original
+F09,Pads,Pale Vapor,Original
+F10,Leads,Arc Molt,Original
+F11,Pads,Silk Halo,Original
+F12,Plucks,Wire Moss,Original
+F13,Textures,Vowel Mist,Original
+F14,Leads,Quasar Reed,Original
+F15,Textures,Rust Choir,Original
+F16,Leads,Razor Bloom,Original
+F17,Bass,Coil Bass,Original
+F18,Pads,Night Tide,Original
+F19,Bass,Cellar,sub / glass / flat / dry
+F20,Bass,Hollow Zinc,wire / flip / soft / cab
+F21,Bass,Tar Circuit,bite / gnaw / growl / box
+F22,Bass,Orchid Sub,slide / dusk / soft / wide
+F23,Bass,Koi Pulse,dub / pulse / shut / cab
+F24,Bass,Acid Teeth,acid / brass / walk / box
+F25,Bass,Latex Wire,rub / down / quiver / dry
+F26,Bass,Steel Lung,reed / vow / walk / stage
+F27,Bass,Volt Spine,cut / melt / flat / cab
+F28,Bass,Radio Dub,dub / still / flat / echo
+F29,Bass,Silt,rub / tide / soft / tape
+F30,Bass,Obsidian,sub / shard / soft / cab
+F31,Bass,Petal Growl,slide / sigh / growl / wide
+F32,Bass,Ion Rubber,bite / flip / flat / box
+F33,Bass,Ash Engine,wire / down / shut / dry
+F34,Bass,Bassoon 9,reed / breathe / quiver / stage
+F35,Bass,VHS Floor,sub / dusk / pan / tape
+F36,Pads,Ivory Rain,silk / melt / haze / cloud
+F37,Pads,Slow Cinema,air / breathe / drift / wide
+F38,Pads,Aural Bloom,choir / vow / haze / hall
+F39,Pads,Mint Horizon,bow / tide / soft / vapor
+F40,Pads,Velour Sea,silk / dusk / pan / dark
+F41,Pads,Petri Stars,halo / sigh / walk / spire
+F42,Pads,Kelp Forest,fog / tide / drift / dark
+F43,Pads,Long Aurora,air / melt / haze / vapor
+F44,Pads,Glass Atlas,halo / down / soft / hall
+F45,Pads,Flux Choir,choir / vow / walk / cloud
+F46,Pads,Violet Gate,bow / pulse / shut / wide
+F47,Pads,Low Winter,fog / dusk / haze / stage
+F48,Pads,Soft Alloy,silk / shift / pan / spire
+F49,Keys,Paper Felt,felt / glass / flat / stage
+F50,Keys,Blue Dyno,piano / down / soft / wide
+F51,Keys,Brass Tines,tine / glass / quiver / stage
+F52,Keys,Wide Wurli,piano / flip / soft / tape
+F53,Keys,Lunar Organ,organ / still / quiver / wide
+F54,Keys,Stone Chapel,organ / brass / soft / hall
+F55,Keys,Toy Crystal,celesta / glass / flat / spire
+F56,Keys,Mercury Key,tine / shard / soft / tape
+F57,Keys,Bowed Air,reed / sigh / quiver / cloud
+F58,Keys,Warm Ivory,felt / melt / soft / cab
+F59,Keys,Pearl Case,"glass / g140,193,53,111 / flat / stage"
+F60,Keys,Water Plate,"glass / p32,131,96,223 / soft / cloud"
+F61,Keys,Arcade EP,piano / spark / pan / wide
+F62,Keys,Cedar Grand,"wood / w11,183,79,52 / flat / cab"
+F63,Leads,Rose Razor,saw / brass / bend / wide
+F64,Leads,Cryo Fang,cut / melt / quiver / cab
+F65,Leads,Rage Choir,saw / vow / walk / stage
+F66,Leads,Flint Laser,acid / down / flat / echo
+F67,Leads,Halo Saw,sing / tide / soft / cloud
+F68,Leads,Glass Siren,flute / sigh / bend / spire
+F69,Leads,Skinner,cut / gnaw / spin / box
+F70,Leads,Foxglove,sing / brass / quiver / tape
+F71,Leads,Bit Sickle,cut / pulse / shut / cab
+F72,Leads,Overbite,saw / shard / growl / wide
+F73,Leads,Quartz Wind,flute / breathe / bend / hall
+F74,Leads,Magma Rail,saw / shift / flat / tape
+F75,Plucks,Koto Dust,"wood / w168,228,124,128 / flat / stage"
+F76,Plucks,Dew Point,drop / glass / flat / spire
+F77,Plucks,Porch Harp,pluck / down / soft / hall
+F78,Plucks,Amber Drop,pluck / flip / flat / echo
+F79,Plucks,Tinsel,"glass / g230,245,154,232 / flat / vapor"
+F80,Plucks,Pin Stripe,pin / spark / flat / box
+F81,Plucks,Nylon VI,"glass / w24,92,69,19 / flat / wide"
+F82,Plucks,Stairwell,drop / shard / walk / dark
+F83,Plucks,Rain Dial,pluck / down / quiver / tape
+F84,Plucks,Clav Root,drop / brass / flat / cab
+F85,Plucks,Mica,"wood / p198,201,164,94 / flat / hall"
+F86,Textures,Cicada Line,bloom / shift / spin / stage
+F87,Textures,Distant FM,fog / dusk / drift / dark
+F88,Textures,Salt Bloom,swell / sigh / walk / spire
+F89,Textures,Hollow Wire,"glass / p233,240,6,242 / flat / vapor"
+F90,Textures,Iris Scanner,choir / vow / warp / echo
+F91,Textures,Radio Fog,air / breathe / haze / tape
+F92,Textures,Ash Sonata,bell / tide / drift / cloud
+F93,Textures,Soft Static,bloom / melt / shut / vapor
+F94,FX,Fold Alarm,cut / gnaw / warp / echo
+F95,FX,Phase Jelly,rub / shift / bend / dark
+F96,FX,Glass Storm,fall / shard / spin / spire
+F97,FX,Beam Rise,swell / rise / walk / hall
+F98,FX,Antenna,reed / pulse / shut / tape
+F99,FX,Metal Comet,fall / down / warp / wide
+F100,FX,Escape Pod,bloom / sigh / spin / vapor

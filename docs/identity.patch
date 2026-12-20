@@ -1,0 +1,15 @@
+diff --git a/tools/build.py b/tools/build.py
+index b3e3cad..e0ad1cb 100644
+--- a/tools/build.py
++++ b/tools/build.py
+@@ -69,8 +69,8 @@ SDK_SHA256 = {
+ BOARD = "fm1"                       # fm1 (default) or smk37 (--board, or $BOARD)
+ MODELS = {"pro": "SMK-37 Pro", "elite": "SMK-37 Elite", "mke": "MKE-P37"}   # smk37: the model's name (--model)
+ BOARD_DEFS = []                     # the SMK's -D flags (the FM-1 build gets none: byte-identical)
+-PRODUCT = "FM-1_921"                # fm1-dock's own, for every release (free on the Firmware Hub, 2026-10-26: 95N, as
+-                                    # it was, is other firmwares'); FM-1_9NN as OUR_LOADER in the installer wants
++PRODUCT = "FM-1_94801"              # GENO-1 application ID per docs/MAKE-IT-YOURS.md section 3.
++                                    # Upstream loader identity, CLI constraints and installation checks unchanged.
+ VERSION = None                      # APP_VER for release builds (X.Y); else the source's (git_build)
+ 
+ 

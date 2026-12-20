@@ -1,0 +1,21 @@
+PASS identity, loader, damage checks, FM-1 V15 model accepted, wrong board rejected FM-1_94801 8a7c3a8b5eec13e14d21ab8fa14f3d366920e4f5f15f1ee75b60e13c3fde86fd
+V15 simulator snapshot 0ed23ea4fb3415512b125c1af2c27d947c66f96c053791540e838ed326d12282
+Dock candidate staging onto simulated Dock candidate stage cut None rc 0 operations 22 refused 0
+V15 state, package loader only install cut None rc 0 operations 1802 refused 0
+completed image 807ec2c4caf854323be84ec7ae4bb3585c0f9092003af9812195b7ab107de7af
+PASS V15 SPL and flash head first 16384 bytes unchanged d9f43191777656de01c7bed4f9e9ba2e34e94832c5d2ed02c3fc7ab7a6d9bd67
+power loss install cut 1 rc 99 operations 1 refused 0
+resume install cut None rc 0 operations 1802 refused 0
+PASS same final flash after interrupt at 1
+power loss install cut 450 rc 99 operations 450 refused 0
+resume install cut None rc 0 operations 1360 refused 0
+PASS same final flash after interrupt at 450
+power loss install cut 901 rc 99 operations 901 refused 0
+resume install cut None rc 0 operations 918 refused 0
+PASS same final flash after interrupt at 901
+power loss install cut 1351 rc 99 operations 1351 refused 0
+resume install cut None rc 0 operations 459 refused 0
+PASS same final flash after interrupt at 1351
+power loss install cut 1801 rc 99 operations 1801 refused 0
+resume install cut None rc 0 operations 0 refused 0
+PASS same final flash after interrupt at 1801

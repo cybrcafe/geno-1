@@ -1,0 +1,20 @@
+APP reply: FM-1_015 LIST frames 0 captured on B36014
+APP reply: FM-1_000 LIST frames 0 captured on B36014
+APP reply: FM-1_94801 LIST frames 4 captured on B36014
+APP reply: FM-1_949 LIST frames 4 captured on B36014
+error: the FM-1 is in the update mode of another firmware (ota-FM-1_015): finish that update with its own updater (M-UPGRADE), then install again
+PASS CLI ['ota-FM-1_015'] exit 6 returned image bytes 0
+error: the FM-1 is in the update mode of another firmware (ota-FM-1_94801): finish that update with its own updater (M-UPGRADE), then install again
+PASS CLI ['ota-FM-1_94801'] exit 6 returned image bytes 0
+error: this package is for the FM-1; the device is an SMK-37 (SMK-37 Pro): nothing was sent. Use the SMK-37 package (fm1-dock-smk37.fwsc)
+PASS CLI ['SMK-37 Pro_016'] exit 1 returned image bytes 0
+error: the loader was disconnected after 355 requests. Replug the USB cable and run the install again to finish
+PASS interruption, stopped at ota-FM-1_900 355 blocks. Restart same CLI and package.
+PASS CLI ['FM-1_94801', 'ota-FM-1_900', 'FM-1_949'] exit 0 returned image bytes 611098
+PASS CLI ['FM-1_015', 'ota-FM-1_900', 'FM-1_94801'] exit 0 returned image bytes 611098
+PASS CLI ['FM-1_000', 'ota-FM-1_900', 'FM-1_94801'] exit 0 returned image bytes 611098
+PASS CLI ['FM-1_949', 'ota-FM-1_900', 'FM-1_94801'] exit 0 returned image bytes 611098
+PASS CLI ['ota-FM-1_900', 'FM-1_94801'] exit 0 returned image bytes 611098
+error: written, but the FM-1 reports FM-1_949 (expected FM-1_94801)
+PASS CLI ['FM-1_949', 'ota-FM-1_900', 'FM-1_949'] exit 6 returned image bytes 611098
+PASS official CLI on all 9 virtual update and refusal cases, no installer changes

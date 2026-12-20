@@ -1,0 +1,770 @@
+{
+  "name": "GENO-1 Containment",
+  "version": 11,
+  "source": "Native Cycles layers",
+  "gel": {
+    "solver": "Blender Soft Body",
+    "static_layers": [
+      "ooze",
+      "rim"
+    ]
+  },
+  "renderer": "Blender 4.3 Cycles CPU",
+  "width": 240,
+  "height": 240,
+  "format": "PNG straight RGBA 8-bit sRGB, pixel origin top left, x right, y down",
+  "full_layers": [
+    "shell",
+    "ooze",
+    "vessel",
+    "seed",
+    "grow",
+    "genes",
+    "space",
+    "rail",
+    "env",
+    "lfo",
+    "arp",
+    "rim",
+    "dna_00",
+    "dna_01",
+    "dna_02",
+    "dna_03",
+    "dna_04",
+    "dna_05",
+    "dna_06",
+    "dna_07",
+    "dna_08",
+    "dna_09",
+    "dna_10",
+    "dna_11",
+    "dna_12",
+    "dna_13",
+    "dna_14",
+    "dna_15",
+    "dna_16",
+    "dna_17",
+    "dna_18",
+    "dna_19",
+    "dna_20",
+    "dna_21",
+    "dna_22",
+    "dna_23",
+    "dna_24",
+    "dna_25",
+    "dna_26",
+    "dna_27",
+    "dna_28",
+    "dna_29",
+    "dna_30",
+    "dna_31"
+  ],
+  "base": [
+    "shell",
+    "ooze"
+  ],
+  "overlay": {
+    "home": [
+      "vessel",
+      "rim",
+      "seed",
+      "dna_%02d",
+      "rail"
+    ],
+    "edit": [
+      "vessel",
+      "rim",
+      "growth/bud_%02d",
+      "growth/ports",
+      "rail"
+    ],
+    "sel": [
+      "genes",
+      "rail"
+    ],
+    "fx": [
+      "space",
+      "rail"
+    ],
+    "glo": [],
+    "env": [
+      "env",
+      "rail"
+    ],
+    "lfo": [
+      "lfo",
+      "rail"
+    ],
+    "arp": [
+      "arp",
+      "rail"
+    ],
+    "seq": [
+      "rail",
+      "pads or growth/matrix"
+    ]
+  },
+  "parts_file": "renders/parts.png",
+  "parts_rectangles": {
+    "silver": {
+      "x": 8,
+      "y": 17,
+      "w": 16,
+      "h": 16,
+      "origin": [
+        8,
+        8
+      ]
+    },
+    "lime": {
+      "x": 35,
+      "y": 16,
+      "w": 18,
+      "h": 18,
+      "origin": [
+        9,
+        9
+      ]
+    },
+    "neighbor": {
+      "x": 67,
+      "y": 20,
+      "w": 10,
+      "h": 10,
+      "origin": [
+        5,
+        5
+      ]
+    },
+    "locus": {
+      "x": 96,
+      "y": 21,
+      "w": 8,
+      "h": 8,
+      "origin": [
+        4,
+        4
+      ]
+    },
+    "pearl": {
+      "x": 125,
+      "y": 22,
+      "w": 6,
+      "h": 6,
+      "origin": [
+        3,
+        3
+      ]
+    },
+    "lit": {
+      "x": 153,
+      "y": 22,
+      "w": 6,
+      "h": 6,
+      "origin": [
+        3,
+        3
+      ]
+    },
+    "satellite": {
+      "x": 174,
+      "y": 15,
+      "w": 20,
+      "h": 20,
+      "origin": [
+        10,
+        10
+      ]
+    },
+    "pulse": {
+      "x": 206,
+      "y": 19,
+      "w": 12,
+      "h": 12,
+      "origin": [
+        6,
+        6
+      ]
+    },
+    "locator": {
+      "x": 20,
+      "y": 44,
+      "w": 24,
+      "h": 24,
+      "origin": [
+        12,
+        12
+      ]
+    },
+    "sounding": {
+      "x": 52,
+      "y": 43,
+      "w": 26,
+      "h": 26,
+      "origin": [
+        13,
+        13
+      ]
+    },
+    "led0": {
+      "x": 96,
+      "y": 52,
+      "w": 12,
+      "h": 8,
+      "origin": [
+        6,
+        4
+      ]
+    },
+    "led1": {
+      "x": 110,
+      "y": 52,
+      "w": 12,
+      "h": 8,
+      "origin": [
+        6,
+        4
+      ]
+    },
+    "lock0": {
+      "x": 137,
+      "y": 49,
+      "w": 12,
+      "h": 14,
+      "origin": [
+        6,
+        7
+      ]
+    },
+    "lock1": {
+      "x": 157,
+      "y": 49,
+      "w": 12,
+      "h": 14,
+      "origin": [
+        6,
+        7
+      ]
+    },
+    "tile0": {
+      "x": 12,
+      "y": 73,
+      "w": 44,
+      "h": 46,
+      "origin": [
+        22,
+        23
+      ]
+    },
+    "tile1": {
+      "x": 76,
+      "y": 73,
+      "w": 44,
+      "h": 46,
+      "origin": [
+        22,
+        23
+      ]
+    }
+  },
+  "pads_file": "renders/pads.png",
+  "pads_rectangles": {
+    "pad0": {
+      "x": 8,
+      "y": 7,
+      "w": 28,
+      "h": 46,
+      "origin": [
+        14,
+        23
+      ]
+    },
+    "pad1": {
+      "x": 43,
+      "y": 7,
+      "w": 28,
+      "h": 46,
+      "origin": [
+        14,
+        23
+      ]
+    },
+    "pad2": {
+      "x": 78,
+      "y": 7,
+      "w": 28,
+      "h": 46,
+      "origin": [
+        14,
+        23
+      ]
+    }
+  },
+  "pad_centers": [
+    [
+      22,
+      87
+    ],
+    [
+      50,
+      87
+    ],
+    [
+      78,
+      87
+    ],
+    [
+      106,
+      87
+    ],
+    [
+      134,
+      87
+    ],
+    [
+      162,
+      87
+    ],
+    [
+      190,
+      87
+    ],
+    [
+      218,
+      87
+    ],
+    [
+      22,
+      140
+    ],
+    [
+      50,
+      140
+    ],
+    [
+      78,
+      140
+    ],
+    [
+      106,
+      140
+    ],
+    [
+      134,
+      140
+    ],
+    [
+      162,
+      140
+    ],
+    [
+      190,
+      140
+    ],
+    [
+      218,
+      140
+    ]
+  ],
+  "lfo_table": "phase.json",
+  "arp_heights": "reeds.json",
+  "rotor": {
+    "frame_interval_ms": 125,
+    "frames": 32,
+    "tracks": "tracks.json",
+    "coordinates": "[frame 0..31][group 0..11][x0,y0,z0,x1,y1,z1] projected Blender positions. t = (knobIndex + .12 + .76 * normalizedValue) / 4. Interpolate xyz by t. Positive z faces camera.",
+    "inspection_frame": [
+      15,
+      2,
+      4,
+      7,
+      10,
+      13,
+      0,
+      2,
+      5,
+      8,
+      11,
+      14
+    ]
+  },
+  "gene_lanes": {
+    "x": [
+      18,
+      54,
+      98,
+      142,
+      186,
+      222
+    ],
+    "zero_y": 119,
+    "full_y": 75,
+    "tile_centers": [
+      [
+        54,
+        154
+      ],
+      [
+        98,
+        154
+      ],
+      [
+        142,
+        154
+      ],
+      [
+        186,
+        154
+      ]
+    ],
+    "order": [
+      0,
+      1,
+      2,
+      5,
+      4,
+      3,
+      40,
+      39,
+      36,
+      6,
+      7,
+      41,
+      8,
+      9,
+      10,
+      11,
+      19,
+      20,
+      21,
+      22,
+      15,
+      16,
+      17,
+      18,
+      12,
+      13,
+      14,
+      42,
+      23,
+      24,
+      37,
+      38,
+      25,
+      26,
+      27,
+      43,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "branches": [
+    [
+      120,
+      71
+    ],
+    [
+      144,
+      81
+    ],
+    [
+      167,
+      96
+    ],
+    [
+      174,
+      123
+    ],
+    [
+      162,
+      147
+    ],
+    [
+      146,
+      168
+    ],
+    [
+      120,
+      178
+    ],
+    [
+      95,
+      166
+    ],
+    [
+      77,
+      148
+    ],
+    [
+      65,
+      123
+    ],
+    [
+      75,
+      97
+    ],
+    [
+      96,
+      81
+    ]
+  ],
+  "packed_bytes": {
+    "ooze": 1764,
+    "vessel": 17757,
+    "seed": 1915,
+    "genes": 4631,
+    "space": 6282,
+    "rail": 3111,
+    "env": 9769,
+    "lfo": 6344,
+    "arp": 12650,
+    "rim": 2260,
+    "silver": 144,
+    "lime": 229,
+    "neighbor": 65,
+    "locus": 39,
+    "pearl": 25,
+    "lit": 27,
+    "satellite": 311,
+    "pulse": 79,
+    "locator": 295,
+    "sounding": 304,
+    "led0": 45,
+    "led1": 45,
+    "lock0": 100,
+    "lock1": 100,
+    "tile0": 2139,
+    "tile1": 2141,
+    "pad0": 1301,
+    "pad1": 1303,
+    "pad2": 1302,
+    "shell": 25546,
+    "dna_00": 2273,
+    "dna_01": 2259,
+    "dna_02": 2263,
+    "dna_03": 2253,
+    "dna_04": 2246,
+    "dna_05": 2220,
+    "dna_06": 2200,
+    "dna_07": 2194,
+    "dna_08": 2235,
+    "dna_09": 2245,
+    "dna_10": 2263,
+    "dna_11": 2255,
+    "dna_12": 2253,
+    "dna_13": 2261,
+    "dna_14": 2278,
+    "dna_15": 2275,
+    "dna_16": 2273,
+    "dna_17": 2259,
+    "dna_18": 2263,
+    "dna_19": 2253,
+    "dna_20": 2246,
+    "dna_21": 2220,
+    "dna_22": 2200,
+    "dna_23": 2194,
+    "dna_24": 2235,
+    "dna_25": 2245,
+    "dna_26": 2263,
+    "dna_27": 2255,
+    "dna_28": 2253,
+    "dna_29": 2261,
+    "dna_30": 2278,
+    "dna_31": 2275,
+    "bud_00": 308,
+    "bud_01": 323,
+    "bud_02": 349,
+    "bud_03": 448,
+    "bud_04": 618,
+    "bud_05": 812,
+    "bud_06": 1040,
+    "bud_07": 1278,
+    "bud_08": 1550,
+    "bud_09": 1837,
+    "bud_10": 2127,
+    "bud_11": 2380,
+    "bud_12": 2603,
+    "bud_13": 2812,
+    "bud_14": 2987,
+    "bud_15": 3159,
+    "bud_16": 3261,
+    "bud_17": 316,
+    "bud_18": 301,
+    "bud_19": 294,
+    "bud_20": 305,
+    "ports": 1748,
+    "bead0": 256,
+    "bead1": 256,
+    "bead2": 256,
+    "bead3": 256,
+    "bead4": 256
+  },
+  "growth": {
+    "poses": [
+      "bud_00",
+      "bud_01",
+      "bud_02",
+      "bud_03",
+      "bud_04",
+      "bud_05",
+      "bud_06",
+      "bud_07",
+      "bud_08",
+      "bud_09",
+      "bud_10",
+      "bud_11",
+      "bud_12",
+      "bud_13",
+      "bud_14",
+      "bud_15",
+      "bud_16",
+      "bud_17",
+      "bud_18",
+      "bud_19",
+      "bud_20"
+    ],
+    "interval_pct": 6.25,
+    "sequence_ms": 630,
+    "draw_in_ms": 360,
+    "settle": [
+      0,
+      17,
+      18,
+      19,
+      20,
+      0
+    ],
+    "blend": "Linear RGB565 with 32 alpha weights. Interpolate two adjacent poses between 0 and 16, then the 5 segments of settlement.",
+    "ports": "growth/ports.png",
+    "note": "renders/grow.png is a palette reference for v10 compatibility. Static overlays are redrawn from the same v10 layers.",
+    "sha256": {
+      "bud_00.png": "8eb1f67f789d0046a3b9055c18de3caf979a26da16f85e667c7c9a5631e25af7",
+      "bud_01.png": "60e21fbb62de6b80764d497aceafb953e7d74fffb85073432e2b5cdc805292f7",
+      "bud_02.png": "6ad0dd390066c7a28c9bd21bc89fd30f139525226dacd396214e59ffb1b73fae",
+      "bud_03.png": "a6f40f13d6725f4d6c1caca14dd8dd332ebaf590a5769453c20aa62bdf1c92d0",
+      "bud_04.png": "a8c97cdb1993186f21b0c9ee5d50597dac1d155ae7ba565ef84b4210e69f4fc4",
+      "bud_05.png": "e992187f40031b253ac2e3eeb7bb4f5ca13bdc7bb5e1adb15f5d7aa3fc5ca585",
+      "bud_06.png": "78b7a325d03d14aa4d97d84782cc86188bcb0b0b7ac4f8e9847c99538276f1be",
+      "bud_07.png": "21f0c5da21a76ddca046175227def58a9c87182945e580b0d87ab243d42704a8",
+      "bud_08.png": "ed4d01a34af37ee08f22f64179768426dd2801673bf482d564bfabc324e5b84a",
+      "bud_09.png": "e0a29511dd2fe1b46ccabff07600a4052af96d9e9da86e7e71c6b5dbdf23837f",
+      "bud_10.png": "8c962783100aab79ff0337b1cfbfc1a0c10b76d90c22ba04dc1919e1504c19ae",
+      "bud_11.png": "8a92976ac09f83ce846013934bee7bf0e2bf7af801cf4a574cc5b722ab58c0d0",
+      "bud_12.png": "a69387c33553bf9d77b232f5de9b4ea078c280958d9291d2a98178851a27cccf",
+      "bud_13.png": "f08b5e21152e346fea2aaf48bd3fa4df9ca648d42212a7cb0c473f8935f22dbc",
+      "bud_14.png": "032fdc847312f8b78ff33619e3303496d13b8e47d43febb8b5ba758a7fe4c571",
+      "bud_15.png": "0e71c833bd32d525d6158a23c9423b454cf61e036b68e9fb72e2b0461e0d990c",
+      "bud_16.png": "f611b443683d8b12c927f2dcc564cf2c666547a8d2c4006366004e6f50850a97",
+      "bud_17.png": "03293535e4d0748266d4cf81fe1e5a1be8e0a2cb92838dfc7f4b4785c656c86a",
+      "bud_18.png": "264767559598043f565d490efdc77f80de47a12172e1b0bcd032a99b31e42869",
+      "bud_19.png": "b9e37f474976a35a80f55e6974b96f28e550c8800a09c59d5b8773f3b7fbd604",
+      "bud_20.png": "3fbe2e8f0ef17b7b7e63cb5b280a00fca2fde30fbe8c488aeccd99de2c1ec62d",
+      "ports.png": "59d2f303f524311cd8d19078cb923ef8be786e7b5d8784bdbbc3f160793e037e",
+      "matrix.png": "97860548250885f78ba22610c9b7b13914629f525c59fd1e4bc79ef8ade77524"
+    }
+  },
+  "grid": {
+    "atlas": "growth/matrix.png",
+    "crop_size": 16,
+    "centers": [
+      [
+        22,
+        28
+      ],
+      [
+        54,
+        28
+      ],
+      [
+        86,
+        28
+      ],
+      [
+        118,
+        28
+      ],
+      [
+        150,
+        28
+      ]
+    ],
+    "labels": [
+      "enabled",
+      "rest",
+      "outside loop",
+      "cursor",
+      "playhead"
+    ],
+    "origin": [
+      57,
+      58
+    ],
+    "spacing": [
+      18,
+      17
+    ],
+    "size": [
+      8,
+      8
+    ],
+    "notes_start": "clip(cursor-7,0,48)"
+  },
+  "sha256": {
+    "shell.png": "4fb74956b8eda3fafb628e3b77ecf71402b75bd95068a7fc97984afc1cdd6313",
+    "ooze.png": "eed72da89c9262895eb5e64d517a8fe570db2954511650b4f69ba42f023f27c5",
+    "vessel.png": "2c1174c1052ee7c832448782e9e526fb0e43218a689c1ccadad467930d088f50",
+    "seed.png": "17e98bda04d983de3aef3c0835b9cf7e855db8ba88b951fdd1462d6e5cb51080",
+    "grow.png": "b45c56faf5bd9449dd70f6eb5024e8fafac2bc78281bf5d198c299bec05396c8",
+    "genes.png": "984887e31adf6807f78be18a2afa2dac3c7321e2d33c36ec864b8816b139b8f0",
+    "space.png": "3ab6b143eded02c4746e371d998d49b2486a5de32da4a9652da96871ce8cebe2",
+    "rail.png": "dae69ee3e4017c4a994272297beaba93f4152e3abbb45df7baf8edf71ba843a9",
+    "env.png": "4e256dfc0df26dfcaa4503b117bcb9e304614f010259fddfead52c28556836fe",
+    "lfo.png": "3a685eac234f86ccae3f92c72043386fbd650dcb27265484b922b240114dc9c5",
+    "arp.png": "d86e6b9b9650705b46db586cee307facf4b83514365beaf43fe4a2c61fb26e34",
+    "rim.png": "aa82e7a6ac572a2b975199b7a2440687c10be7dd0713b41d45016042f952df9a",
+    "dna_00.png": "2710cf7f3876f27b9bb1c55941b6a5632673122492651787583173ad95ce7f9a",
+    "dna_01.png": "5f41ba365c5f77af2992678ca82443e75594c39b8f36d8c328e72cad9b08ed49",
+    "dna_02.png": "65769c25b24a8c7349e5ca48df32a96ec733250c5453fc57ed3a9068d1123ab8",
+    "dna_03.png": "e9baa20656dc04d6a50435395dce8c77fe78f7c32a6bcc7e27b0f812321fd575",
+    "dna_04.png": "64760d638c150a850b237e6dd99c60a2ef7ca87c017f38af0bab3f290a76c168",
+    "dna_05.png": "85b0b70b9bee8d54e8c8e9d30ea523b1dea84b1558de95d028a10b3c1d589829",
+    "dna_06.png": "990839fb44104be19218228adee082c64f2c8243a24f3c0ac0ac57283e19a27b",
+    "dna_07.png": "26014431419e3fafda310ae4d4df21828c9647b5644294655cc5347807e7d8b0",
+    "dna_08.png": "942cba4f1cd093b373b26e2b5ab34b1dea2a05122e75ef746617132c96f6916d",
+    "dna_09.png": "41959a8930031345350d93a86b8606f176485db51e9fa4a9903d4044a3e564ca",
+    "dna_10.png": "356649cae6eb392fd41f26d4c79296d36556845e4c5024b9a22d6e817770d8c1",
+    "dna_11.png": "b31a3bbcaf4d43723e4283d9996080b78432cd9384d94b9dca03b8c112aa2d37",
+    "dna_12.png": "c97c402bda5b501452fdabac9ec8f70a61a4d1472fa38ac2d3c2e71c9303113b",
+    "dna_13.png": "8094aa6ea64f0dd2940a65f042c7434ff2febd599d06cd3458716406bddc3eb9",
+    "dna_14.png": "15990d52f5f098d956d11e466ce1ccfaed14f4f3ed16ed137c6601638ae71b4b",
+    "dna_15.png": "ecf114865735390f20033119d31c02a401b8382aaf25a8d851fbde76a59ca51e",
+    "dna_16.png": "6f7a5dc045c7897c4c9630a6ceb029379b9f1e73d406b445a41c85d25bd5414f",
+    "dna_17.png": "046a5521b74c30b4be3a998ddf3b7b5c07a76d4bbfadea554fe27fb6f0b8e582",
+    "dna_18.png": "c3c55d276d3fa509b8220592c1162d8acc48f6886bd09a4b84c34bf93965eb10",
+    "dna_19.png": "c66c6bf3d3db8a37f5fec0d172fa2c94547a339c0ae0806c1d55128a9cc1d5b1",
+    "dna_20.png": "ac0cdda186a5268d77d1cc1cbe091a26151c85f8ed4d9293ce9c96b61a8f57f2",
+    "dna_21.png": "289fc11390382cb56c61a57d78ba69c44fd3d90fe74b1bd91b35270ef04c3187",
+    "dna_22.png": "2157f2e8319813e010960b95a6907d6df8a012d8a915939eb30c51eb1851650d",
+    "dna_23.png": "4bbcf32cbd6bc91c9ecff524356aea6ef89fc3eb7ab7c59482b3ed19d371cb75",
+    "dna_24.png": "5a442e3fff259385b5e19d23b93231c263452c9e543ba0fcb4772a091da3db2d",
+    "dna_25.png": "deec360ed8630523656b5a495a326670965cec3963d36f8391a5621197b7fdb9",
+    "dna_26.png": "22a881ed40a55f1b42b83ee0a97a43b711573ce9b070874f106cc14562e3ccee",
+    "dna_27.png": "2148a121209f30ab21ffa18bf587eae2e1c11bd8734c810489d277c7cc0a8b26",
+    "dna_28.png": "39eaba2f9ffeec6f8bde4237a9b6ae3680cc86a1d2341f7b7fc3ef290024639c",
+    "dna_29.png": "73a4a47f5f34ff68fd170b708dad80656407c7ed8ff20602e75c913681cc4376",
+    "dna_30.png": "9f94964da1551f16bfc0ff793dda85aab7e25477e0dff5c7ed928c55083f0e6c",
+    "dna_31.png": "64c1e78df5f37b468cd3516ac6c77a9382cc1545d49a45cfaec2ed6e0c1fa807",
+    "parts.png": "5feaaf8b007a6b701178110fa6030db9c2bf75bd05daed71d48ff1c89532ffd2",
+    "pads.png": "e654313c6c51b7d90296b9f9c529b312049ccb026dd82ec424013330cef900e7"
+  }
+}

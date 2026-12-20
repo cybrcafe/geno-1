@@ -1,0 +1,44 @@
+{
+  "native": [
+    240,
+    240
+  ],
+  "period_ms": 16,
+  "frames": 199,
+  "first_line_ms": 880,
+  "line_span_ms": 160,
+  "near_full_ms": [
+    1328,
+    1344,
+    1360,
+    1376,
+    1392,
+    1408
+  ],
+  "cut_to_black_ms": 1504,
+  "mark_quarters_ms": [
+    1664,
+    1824,
+    1984,
+    2128
+  ],
+  "settled_ms": 2576,
+  "home_complete_ms": 2864,
+  "record_sha256": "871572be7c0ea26a1348b075885044461defcf9a03b354f0b097e9a9066565ce",
+  "mark": {
+    "cells": 975,
+    "glyphs": 60,
+    "different_masks": 59,
+    "largest": [
+      [
+        "F",
+        61
+      ]
+    ],
+    "old_ink": 8024,
+    "new_ink": 7041,
+    "min_contrast": 4.770913555297394,
+    "median_contrast": 19.464704375554653,
+    "outline_equal": true
+  }
+}

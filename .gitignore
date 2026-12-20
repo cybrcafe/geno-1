@@ -1,0 +1,14 @@
+/out/
+/proof/
+**/__pycache__/
+*.pyc
+*.fwsc
+*.dock
+*.wasm
+*.bin
+*.raw
+*.elf
+*.log
+*.o
+/web/includes/
+.DS_Store

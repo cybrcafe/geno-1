@@ -1,0 +1,12 @@
+PASS official checkPackage, SHA-256, product, and incorrect product + tamper refusal
+PASS cancelled before any command
+PASS refusal ota-FM-1_015 foreign 0
+PASS refusal ota-FM-1_94801 foreign 0
+PASS refusal SMK-37 Pro_016 model 0
+PASS installOn ota-FM-1_900 -> FM-1_94801 served 1195 bad 0 phases write reboot done
+PASS installOn FM-1_015 -> FM-1_94801 served 1199 bad 0 phases start verify loader write reboot done
+PASS installOn FM-1_949 -> FM-1_94801 served 1199 bad 0 phases start verify loader write reboot done
+PASS installOn FM-1_94801 -> FM-1_949 served 1199 bad 0 phases start verify loader write reboot done
+PASS installOn FM-1_000 -> FM-1_94801 served 1199 bad 0 phases start verify loader write reboot done
+PASS refusal FM-1_949 mismatch 2
+PASS all normal web and interrupted-resume test cases on the exact packages.
