@@ -3,7 +3,7 @@
 # Before installing v18
 
 > [!WARNING]
-> This is an experimental, standalone firmware for the **M‑VAVE FM‑1 only**. Writing firmware can erase sounds or leave a device in update mode. Physical testing of v18 is pending. The B36014 stock install and return used v18-pre2. A real interrupted-write recovery was not tested. If you depend on the instrument or cannot verify recovery, [try the offline instrument](https://github.com/cybrcafe/geno-1/blob/v18/index.html) and keep your current firmware.
+> This is an experimental, standalone firmware for the **M‑VAVE FM‑1 only**. Writing firmware can erase sounds or leave a device in update mode. Cyber Café tested v18 on a physical FM-1. The B36014 stock install and return used v18-pre2. A real interrupted-write recovery was not tested. If you depend on the instrument or cannot verify recovery, [try the offline instrument](https://github.com/cybrcafe/geno-1/blob/v18/index.html) and keep your current firmware.
 
 The full package boots into GENO-1. You do not need to install fm1-dock first. It includes a Dock-derived host and loader. The instrument’s hardware bootloader is outside this project.
 
@@ -91,7 +91,7 @@ M‑VAVE documents an original V15 return option in its [FM1 Workbench](https://
 
 ## Test coverage
 
-The updated v18 controls passed eight emulator scenarios. See [the v18 notes](../RELEASE.md). Physical testing is pending.
+The updated v18 controls passed eight emulator scenarios. See [the v18 notes](../RELEASE.md). Cyber Café also tested v18 on a physical FM-1.
 
 ### Earlier v18-pre2 testing
 

@@ -35,7 +35,7 @@ A six-voice genetic synthesizer for the **M‑VAVE FM‑1**. Start with a glass 
 ## Download v18
 
 > [!WARNING]
-> This is experimental **full FM‑1 firmware**. The v18 controls passed emulator tests. Physical testing of this exact build is pending. The B36014 stock V15 installation and return test used v18-pre2. Read the [backup, install and recovery guide](docs/FIRMWARE.md) before changing an instrument. **SAVE stores a sound only. Patterns are temporary.**
+> This is experimental **full FM‑1 firmware**. GENO-1 v18 was tested on a physical FM-1 by Cyber Café and passed emulator checks. Read the [backup, install and recovery guide](docs/FIRMWARE.md) before changing an instrument. **SAVE stores a sound only. Patterns are temporary.**
 
 [Release notes](https://github.com/cybrcafe/geno-1/releases/tag/v18) · [Firmware · 611,118 bytes](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18.fwsc) · [Source ZIP](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18-source.zip) · [SHA-256](https://github.com/cybrcafe/geno-1/releases/download/v18/GENO-1-v18.sha256) · [Notices](https://github.com/cybrcafe/geno-1/releases/download/v18/NOTICES.txt)
 

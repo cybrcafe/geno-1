@@ -4,7 +4,7 @@
 
 PLAY, preset confirmation, phrase generation and ARP Shape retain their previous gestures. The synth, bank format, USB identity and loader are unchanged.
 
-**Hardware testing is pending for this exact build.** The updated controls passed eight FM‑1 emulator scenarios on simulated UC25HQ80 (B36014) and both browser test suites. Reference sound and transport hashes matched. The earlier v18-pre2 stock V15 installation and restoration test applies only to that earlier build.
+**Tested on a physical FM-1 by Cyber Café.** The updated controls passed eight FM‑1 emulator scenarios on simulated UC25HQ80 (B36014) and both browser test suites. Reference sound and transport hashes matched. The earlier v18-pre2 stock V15 installation and restoration test applies only to that earlier build.
 
 Read the [backup and recovery guide](https://github.com/cybrcafe/geno-1/blob/v18/docs/FIRMWARE.md) first. This is a full FM‑1 firmware package. The application still reports `FM-1_94801`. Verify the file by hash.
 
