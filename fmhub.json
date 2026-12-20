@@ -8,5 +8,6 @@
   "color": "#8CE65B",
   "sounds": "own: original synthesized presets and phrase patterns; no sampled recordings",
   "verify": "hub-820b11be",
-  "play": "https://cybrcafe.github.io/geno-1/try/"
+  "play": "https://cybrcafe.github.io/geno-1/try/",
+  "image": "docs/guide/grow.png"
 }
